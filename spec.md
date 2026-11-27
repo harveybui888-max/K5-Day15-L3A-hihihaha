@@ -1,39 +1,39 @@
-# AI SPEC — Xử lý khiếu nại đơn giao đồ ăn thiếu món · Nhóm hihihaha · Phòng [XXX] · Zone [X]
+# AI SPEC — Đặt đơn nhóm có ràng buộc ăn uống (Track D · D2) · Nhóm hihihaha · Phòng ____ · Zone ____
 
 > Mốc nộp: §7 chốt chuẩn "đạt" tại **CP2 19:30 Thứ Sáu 27/11** · §0–§7 nộp **CP3 10:00 Thứ Bảy 28/11** · đủ §0–§10 **CP4 14:30 Thứ Bảy 28/11** · §10 changelog ghi tiếp đến **23:59 Thứ Bảy 28/11**.
 > Đầu mỗi mục ghi bước guide (`02-guide.md` trong repo đề) chỉ cách điền. Mỗi mục ngắn, có số và nguồn; chi tiết để ở file được trỏ tới. Xoá dòng hướng dẫn trong ngoặc vuông khi điền xong.
 
-Track: D · D1 — Xử lý khiếu nại đơn giao đồ ăn
-Data BTC cấp đã dùng (nếu có — không commit nguyên file): __
+Track: [ ] A · [ ] B · [ ] C · [x] D · [ ] E — bài toán: D2 (đề gợi ý track D) — đặt đơn nhóm có ràng buộc ăn uống: một người đặt hộ cho nhóm qua app giao đồ ăn, AI lập giỏ từ menu một quán, code kiểm giỏ (vi phạm dị ứng/chay = 0%, tổng gồm phí ship không vượt ngân sách), lỗi thì thay món, không khả thi thì nói thẳng
+Data BTC cấp đã dùng (nếu có — không commit nguyên file): không có — BTC không cấp data cho track D; nhóm tự dựng menu giả có seed, tên quán dựng (kiểu "Quán Mẫu")
 
 ## §0. Hiện tại việc này diễn ra thế nào *(guide 1.1)*
 - Luồng hiện tại của việc này, trong khoá hoặc trên app thật (3–5 bước; ảnh chụp từ tài khoản của mình, đã che thông tin):
 - Công cụ / AI đang được dùng cho việc này (nếu có) + nguồn. Không kiểm được thì ghi "chưa kiểm":
 
 ## §1. Người dùng & bằng chứng *(guide 1.1, 1.2)*
-- Người dùng chính: Người đặt đồ ăn qua app vừa nhận đơn có nhiều món và phát hiện thiếu đúng một món.
-- Việc họ cố làm xong: Báo đúng món thiếu trong đơn giao đồ ăn và biết cách yêu cầu hoàn phần tương ứng.
-- Cách hiện tại (giả thuyết): Khách mở mục trợ giúp của đơn, chọn lý do thiếu món và gửi thông tin để hỗ trợ đối chiếu. Nhóm sẽ kiểm tra bước nào làm phát sinh trao đổi thêm.
-- Pain: Khách nhận đơn giao đồ ăn thiếu một món phải báo sự cố trên app nhưng chưa rõ cần cung cấp gì và món thiếu có thể được hoàn bao nhiêu, nên có thể phải trao đổi nhiều lượt với hỗ trợ.
-- Bằng chứng: Chờ kiểm chứng theo [giả thuyết CP1](evidence/hypothesis.md).
+- Người dùng chính (một vai cụ thể):
+- Việc họ cố làm xong (`động từ + đối tượng + bối cảnh`, không có chữ AI):
+- Hôm nay họ giải bằng gì, hỏng ở đâu, vì sao chưa bỏ:
+- Pain (KHÔNG chữ AI): ai — đang làm gì — vướng đâu — hậu quả gì:
+- Bằng chứng — số chính + kết luận (chi tiết: `evidence/summary.md`): __
 
 ## §2. Impact & quyết định chọn *(guide 1.3)*
 
 | Hướng | Bao nhiêu người gặp | Bao nhiêu lần / tháng | Mỗi lần tốn gì | Impact / tháng | Làm kịp không | Chọn? |
 |---|---|---|---|---|---|---|
-| Trả hàng khác mô tả (D3) | 10 | 1 | 15 phút | 150 phút | Có, giới hạn ở bước chuẩn bị hồ sơ | Chưa chọn |
-| Báo đơn giao đồ ăn thiếu một món (D1) | 10 | 1 | 10 phút | 100 phút | Có, giới hạn ở một món thiếu và một chính sách mẫu | Chọn |
-| Đặt đồ ăn hộ theo ngân sách và sở thích (D2) | 10 | 1 | 12 phút | 120 phút | Có, giới hạn một menu | Chưa chọn |
+|  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |
 
-- **Impact / tháng** của D1 trong kịch bản minh họa = 10 người × 1 lần/người/tháng × 10 phút/lần = 100 phút/tháng. Mọi số trong bảng là tự ước tính. Nhóm sẽ cập nhật khi có ca thật.
-- Lý do chọn D1: Phạm vi một món thiếu cho phép kiểm tra thông tin đơn, áp hạn mức hoàn và chuyển ca ngoại lệ bằng một luồng ngắn. D2 cần dữ liệu menu và ràng buộc ăn uống. D3 cần đối chiếu mô tả lúc đặt với hàng nhận được.
+- **Impact / tháng** của hướng chọn = __ người × __ lần × __ phút = __ — nguồn từng thừa số: __ (không có nguồn thì ghi rõ *(tự ước tính)*)
+- Hướng ĐÃ LOẠI + vì sao (giữ lại, đừng xoá):
 - Số lần / tháng của từng kiểu người dùng (dùng cho persona ở §8):
 
 ## §3. Giải pháp tương tự *(guide 2.1)*
 - [sản phẩm / tính năng gần giống]: một điều đáng học · một điều đáng né · mình khác gì
 
 ## §4. Thiết kế *(guide 2.2, 3.2)*
-- **Lát cắt MỘT CÂU:** Khi khách báo thiếu một món trong đơn giao đồ ăn, AI đối chiếu thông tin đơn với chính sách để chọn đề xuất hoàn riêng món thiếu, hỏi thêm hoặc chuyển nhân viên, rồi thông báo bước tiếp theo cho khách.
+- **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả):
 - Không làm (≥3 điều):
 - **Sơ đồ** (ảnh / Mermaid / draw.io): [chèn ở đây]
 - **Hình dạng:** [ ] workflow cố định · [ ] một agent · [ ] nhiều agent — 2 dòng lý do, và vì sao **không** chọn hình dạng phức tạp hơn:

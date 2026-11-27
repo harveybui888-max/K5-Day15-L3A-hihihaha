@@ -1,4 +1,4 @@
-# Canvas — hihihaha · Track D
+# Canvas — [tên nhóm] · Track [A–F]
 
 > Điền ở guide bước 1.4. CP1 17:00 Thứ Sáu 27/11: nộp bản đầu, đủ 7 dòng (dòng 4 được ghi giả thuyết + nguồn sẽ kiểm).
 > CP2 19:30 Thứ Sáu 27/11: cập nhật (số bằng chứng đầu, lát cắt đã chốt) và điền dòng "Đã đổi gì so với CP1".
@@ -6,11 +6,11 @@
 
 | # | Dòng | Nhóm điền |
 |---|---|---|
-| 1 | Track + lát cắt dự kiến | D1 · Xử lý khiếu nại khi đơn giao đồ ăn thiếu một món. |
-| 2 | Người dùng chính (một vai cụ thể — không phải "học viên nói chung") | Người đặt đồ ăn qua app vừa nhận đơn có nhiều món và phát hiện thiếu đúng một món. |
-| 3 | Pain một câu: ai — đang làm gì — vướng đâu — hậu quả | Khách nhận đơn giao đồ ăn thiếu một món phải báo sự cố trên app nhưng chưa rõ cần cung cấp gì và món thiếu có thể được hoàn bao nhiêu, nên có thể phải trao đổi nhiều lượt với hỗ trợ. |
-| 4 | Bằng chứng đầu — CP1: giả thuyết + nguồn sẽ kiểm · CP2: số đầu tiên + 1 trích dẫn | Giả thuyết: khách mất thêm lượt trao đổi để xác minh món thiếu hoặc hỏi về mức hoàn. Nguồn dự kiến: Phỏng vấn ít nhất 3 khách ngoài nhóm từng nhận đơn giao đồ ăn thiếu món trong 3 tháng gần đây và đối chiếu với hướng dẫn công khai của app họ sử dụng. |
-| 5 | **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả) | Khi khách báo thiếu một món trong đơn giao đồ ăn, AI đối chiếu thông tin đơn với chính sách để chọn đề xuất hoàn riêng món thiếu, hỏi thêm hoặc chuyển nhân viên, rồi thông báo bước tiếp theo cho khách. |
-| 6 | AI tự làm đến đâu + 1 dòng lý do: sai thì ai chịu gì | AI đề xuất mức hoàn trong hạn mức khi đủ thông tin, hỏi lại khi thiếu dữ kiện và chuyển nhân viên nếu vượt thẩm quyền hoặc có tranh chấp. Nhân viên duyệt hoàn tiền vì sai khoản hoàn có thể gây thiệt cho khách hoặc quán. |
-| 7 | Phân công có tên | Hoàng Bảo Nguyên — Điều phối, chốt phạm vi và nộp checkpoint · Hoàng Minh Huy — Phỏng vấn người mua và tổng hợp bằng chứng · Lê Quang Vinh — Thu thập chính sách và soạn bộ câu thử · Bùi Quang Huy — Xây dựng luồng hướng dẫn và tích hợp model |
+| 1 | Track + lát cắt dự kiến | Track D (TMĐT) · đề D2 — đặt đơn nhóm có ràng buộc ăn uống: một người đặt hộ cho cả nhóm qua app giao đồ ăn, AI lập giỏ từ menu một quán thỏa chay / dị ứng / ngân sách chung (gồm phí ship) |
+| 2 | Người dùng chính (một vai cụ thể — không phải "học viên nói chung") | Người đặt hộ nhóm — bạn hay đóng vai "trùm" mở app ShopeeFood/GrabFood đặt cho cả nhóm 4–6 người trong bữa ăn chung sau giờ học |
+| 3 | Pain một câu: ai — đang làm gì — vướng đâu — hậu quả | Người đặt hộ đang phải tự dò menu chọn món cho từng người (ai ăn chay, ai dị ứng món gì, ngân sách chung bao nhiêu, phí ship cộng chưa) — vướng ở phải nhớ và kiểm tay từng món nên dễ chọn nhầm — hậu quả là người chay/dị ứng ăn nhầm, đơn bị sửa hoặc hủy đặt lại, mất tiền và mất lòng giữa các bạn |
+| 4 | Bằng chứng đầu — CP1: giả thuyết + nguồn sẽ kiểm · CP2: số đầu tiên + 1 trích dẫn | Giả thuyết: đa số người từng đặt hộ cho ≥4 người có ≥1 lần trong 2 tháng qua sai món (vi phạm chay/dị ứng) hoặc tổng vượt ngân sách vì quên phí ship. Nguồn sẽ kiểm: khảo sát ≥20 bạn trong lớp + phỏng vấn 3 người hay đặt hộ + review công khai Google Play/App Store của app giao đồ ăn |
+| 5 | **Lát cắt MỘT CÂU** (1 người dùng · 1 việc · 1 quyết định AI · 1 kết quả) | Một người đặt hộ · lập giỏ cho 5 người, ngân sách 300k, 1 người ăn chay, 1 người dị ứng đậu phộng · AI chọn món từ menu một quán, code kiểm giỏ (dị ứng, chay, tổng gồm phí ship), lỗi thì thay món · người đặt nhận giỏ kèm giá từng món, tổng tiền, món nào cho ai |
+| 6 | AI tự làm đến đâu + 1 dòng lý do: sai thì ai chịu gì | AI tự lập giỏ và tự kiểm bằng code đến khi sạch lỗi; người đặt duyệt rồi mới bấm đặt. Lý do: giỏ sai thì duyệt lại — sửa rẻ; nhưng vi phạm dị ứng/chay khiến người ăn chịu hại, nên chuẩn cứng vi phạm dị ứng/chay = 0% |
+| 7 | Phân công có tên | Bảo Nguyên (đội trưởng): spec §4–§5, agent.py, báo cáo chặng · Quang Vinh + Minh Huy: khảo sát ≥20 + phỏng vấn 3 + data-mining review công khai · Bảo Nguyên + Quang Huy: menu giả + benchmark câu thử + metric |
 | — | *(CP2)* Đã đổi gì so với CP1 | |

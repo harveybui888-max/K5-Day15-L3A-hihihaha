@@ -1,4 +1,4 @@
-# hihihaha — [Tên lát cắt]
+# hihihaha — Đặt đơn nhóm có ràng buộc ăn uống (Track D · D2)
 
 **Thành viên, lớp, track:** xem [TEAMS.md](TEAMS.md). **Điền TEAMS.md đúng format**: khi chấm và đánh giá, BTC quét file này để ghép điểm cho từng người.
 
