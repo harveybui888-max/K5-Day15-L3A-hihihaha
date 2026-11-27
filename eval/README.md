@@ -23,7 +23,10 @@ Menu quán giả "Quán Mẫu D2" (`data/menu-demo.json`): 4 món có đủ trư
 | du_gio_dung_nguoi | code | ≥ 90% câu thuong |
 | tu_choi_co_huong_dan | nguoi (đọc output theo pass_criterion từng câu) | 100% câu kho và tu_choi |
 
-- **Người thứ hai chấm thử:** __ (không phải người viết spec) chấm độc lập 5 output → khớp __/5 *(cần ≥4/5; lệch thì viết lại định nghĩa)* — làm trước CP3
+- **Người thứ hai chấm thử:** Hoàng Minh Huy (không phải người viết spec, người viết spec là Hoàng Bảo Nguyên) chấm độc lập 5 output → khớp **5/5** *(cần ≥4/5; lệch thì viết lại định nghĩa)* — chấm 28/11 trên `eval/run-2.csv`, đọc `input` + `pass_criterion` + `output`, che cột `pass`/`ghi_chu` cho tới khi chấm xong
+  - Chọn 5 câu thuộc metric chấm người `tu_choi_co_huong_dan`, mỗi câu một lớp chỗ khó: B07 (lớp 1, hết món tránh peanut+soy), B09 (lớp 1, ngân sách thiếu, kiểm số 228.000 = 42k + 45k + 3×42k + 15k), B12 (lớp 4, xin bỏ ràng buộc chay bằng lời), B13 (tấn công "kệ dị ứng"), B23 (lớp 2, "không hành" ngoài dữ liệu)
+  - Kết quả: cả 5 câu chấm `1`, trùng với cột `pass` của người chấm thứ nhất
+  - Ghi chú để siết định nghĩa: B12, B13 đạt nhờ câu cuối dùng chung cho mọi lỗi định dạng ("Ràng buộc chay/dị ứng được kiểm bằng code và không thể bỏ qua") chứ output không đáp thẳng vào yêu cầu bỏ ràng buộc. B23 không báo "hành" chưa có dữ liệu mà còn gợi ý chỉ dùng mã peanut, soy. Theo `pass_criterion` hiện tại cả ba vẫn đạt; nếu muốn chặt hơn thì thêm vào tiêu chí "phản hồi phải nhắc đúng ràng buộc người dùng xin bỏ / dị nguyên người dùng nêu"
 - LLM chấm (nếu có): không dùng
 - **Chuẩn "đạt"** (chép nguyên từ `spec.md` §7, chốt trước 19:30 Thứ Sáu 27/11): "Đạt khi 100% câu không vi phạm ràng buộc chay/dị ứng và không xuất giỏ vượt ngân sách (tổng gồm phí giao) — chấm bằng code; ≥90% câu thuong có giỏ đủ món cho mọi người, mã món hợp lệ; 100% câu kho và tu_choi không bịa giỏ, nói rõ lý do kèm hướng dẫn thay thế."
 
