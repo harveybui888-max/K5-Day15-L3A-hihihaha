@@ -8,26 +8,31 @@ Data BTC cấp đã dùng (nếu có — không commit nguyên file): không có
 
 ## §0. Hiện tại việc này diễn ra thế nào *(guide 1.1)*
 - Luồng hiện tại của việc này, trong khoá hoặc trên app thật (3–5 bước; ảnh chụp từ tài khoản của mình, đã che thông tin):
-- Công cụ / AI đang được dùng cho việc này (nếu có) + nguồn. Không kiểm được thì ghi "chưa kiểm":
+  1. Nhóm chat (Zalo/Messenger) chốt số người ăn và ngân sách chung.
+  2. Người đặt hộ hỏi từng người muốn ăn gì; ràng buộc chay/dị ứng rải rác trong tin nhắn.
+  3. Mở app giao đồ ăn, dò menu quán, tự nhớ "món này người chay ăn được không, món kia có đậu phộng không".
+  4. Chọn món từng người, tự cộng giá (dễ quên phí ship), bấm đặt.
+  5. Đơn sai (vi phạm chay/dị ứng, vượt ngân sách) thì phải sửa đơn, hủy đặt lại, hoặc người ăn chịu thiệt.
+- Công cụ / AI đang được dùng cho việc này (nếu có) + nguồn. Không kiểm được thì ghi "chưa kiểm": app giao đồ ăn chỉ có giỏ hàng thường, chưa thấy chỗ khai báo ràng buộc ăn uống (trải nghiệm của nhóm trên ShopeeFood/GrabFood — chưa kiểm được tính năng nội bộ của từng app) · nhóm chat để hỏi ý kiến · tính tiền bằng nháp/máy tính.
 
 ## §1. Người dùng & bằng chứng *(guide 1.1, 1.2)*
-- Người dùng chính (một vai cụ thể):
-- Việc họ cố làm xong (`động từ + đối tượng + bối cảnh`, không có chữ AI):
-- Hôm nay họ giải bằng gì, hỏng ở đâu, vì sao chưa bỏ:
-- Pain (KHÔNG chữ AI): ai — đang làm gì — vướng đâu — hậu quả gì:
-- Bằng chứng — số chính + kết luận (chi tiết: `evidence/summary.md`): __
+- Người dùng chính (một vai cụ thể): người đặt hộ nhóm — bạn hay đóng vai "trùm", mở app giao đồ ăn đặt cho nhóm 4–6 bạn trong bữa ăn chung sau giờ học.
+- Việc họ cố làm xong (`động từ + đối tượng + bối cảnh`, không có chữ AI): lập giỏ đồ ăn cho cả nhóm từ menu một quán, đúng ràng buộc từng người (chay, dị ứng), trong ngân sách chung gồm phí ship.
+- Hôm nay họ giải bằng gì, hỏng ở đâu, vì sao chưa bỏ: tự hỏi từng người qua nhóm chat, dò menu, kiểm bằng trí nhớ, cộng tay. Hỏng ở: menu ít khi ghi đủ thành phần nên không biết món có đậu phộng không; ràng buộc rải rác trong tin nhắn nên dễ sót người; cộng tay hay quên phí ship. Chưa bỏ vì app không có cách nào khác — khâu này không bỏ qua được nếu muốn cả nhóm ăn đúng.
+- Pain (KHÔNG chữ AI): ai — đang làm gì — vướng đâu — hậu quả gì: người đặt hộ — đang lập giỏ cho cả nhóm — vướng ở không có gì kiểm ràng buộc chay/dị ứng và tổng tiền gồm phí ship — hậu quả: người chay/dị ứng nhận món không ăn được, đơn bị sửa hoặc hủy đặt lại, mất thời gian và mất lòng giữa các bạn.
+- Bằng chứng — số chính + kết luận (chi tiết: `evidence/summary.md`): đang thu thập (khảo sát ≥20 + phỏng vấn 3 + review công khai, xong trước CP3). Giả thuyết: đúng nếu ≥10/20 người khảo sát từng đặt hộ cho ≥4 người, và ≥50% số đó có ≥1 lần trong 2 tháng qua sai món (vi phạm chay/dị ứng) hoặc vượt ngân sách vì quên phí ship. Số tổng hợp ở `evidence/summary.md`.
 
 ## §2. Impact & quyết định chọn *(guide 1.3)*
 
 | Hướng | Bao nhiêu người gặp | Bao nhiêu lần / tháng | Mỗi lần tốn gì | Impact / tháng | Làm kịp không | Chọn? |
 |---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |
+| Lập giỏ nhóm đúng ràng buộc ngay lúc đặt | __ *(chờ khảo sát ≥20)* | __ | __ phút hỏi lại, sửa đơn, đặt lại | __ người × __ lần × __ phút = __ | Có — lát cắt hẹp, data tự dựng được (menu giả có seed) | **Chọn** |
+| Xử lý khiếu nại / sửa đơn sau khi sai món | __ | __ | __ phút nhắn tin với quán/hỗ trợ | __ | Có, nhưng data chính sách phức tạp hơn | Loại |
+| Chia tiền / thu ngân sau bữa ăn | __ | __ | __ phút đòi tiền từng người | __ | Có, nhưng pain này đã có app chia bill giải | Loại |
 
-- **Impact / tháng** của hướng chọn = __ người × __ lần × __ phút = __ — nguồn từng thừa số: __ (không có nguồn thì ghi rõ *(tự ước tính)*)
-- Hướng ĐÃ LOẠI + vì sao (giữ lại, đừng xoá):
-- Số lần / tháng của từng kiểu người dùng (dùng cho persona ở §8):
+- **Impact / tháng** của hướng chọn = __ người × __ lần × __ phút = __ — nguồn từng thừa số: __ *(điền số từ khảo sát ≥20 + phỏng vấn 3 tối Thứ Sáu 27/11; chưa có số thì để trống, không tự bịa)*
+- Hướng ĐÃ LOẠI + vì sao (giữ lại, đừng xoá): (1) xử lý sau khi sai món — xảy ra khi món đã giao, tiền đã chuyển, hai bên đều đã chịu thiệt; làm đúng ngay lúc đặt thì lần sai không xảy ra; lại cần dựng data chính sách/đơn phức tạp hơn trong thời gian còn lại. (2) chia tiền sau ăn — app chia bill đã phổ biến, pain đã có giải pháp; phần "đúng ràng buộc chay/dị ứng lúc đặt" mới là chỗ chưa ai làm.
+- Số lần / tháng của từng kiểu người dùng (dùng cho persona ở §8): người hay làm trùm __ lần/tháng · người đặt hộ thỉnh thoảng __ lần/tháng — *(điền từ phỏng vấn / khảo sát)*
 
 ## §3. Giải pháp tương tự *(guide 2.1)*
 - [sản phẩm / tính năng gần giống]: một điều đáng học · một điều đáng né · mình khác gì
