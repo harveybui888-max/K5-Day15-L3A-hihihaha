@@ -25,11 +25,12 @@ Theo báo cáo thị trường Momentum Works 2025, GrabFood và ShopeeFood chi�
   - Chạy thử nghiệm (dry-run): 10 – 20 review mỗi app để kiểm tra tính toàn vẹn của pipeline.
   - Trường hợp ứng dụng bị hạn chế phân trang hoặc chặn rate limit: lấy tối đa số review hợp lệ cào được và ghi chú rõ ràng lý do.
 - **Phân bố đánh giá (Rating distribution):** Lấy phân bố tự nhiên (từ 1 đến 5 sao) trả về từ Google Play theo thứ tự thời gian. **Tuyệt đối không chỉ lọc riêng review 1 sao** để tránh sai lệch kết quả (selection bias).
-- **Tiêu chí loại trừ (Exclusion Criteria):**
+- **Tiêu chí loại trừ (Exclusion Criteria)** — *chỉ là đề xuất ban đầu, KHÔNG áp dụng ở lần chạy chính thức để giữ nguyên mẫu số N=300:*
   - Review có nội dung rỗng hoặc chỉ có emoji / ký tự vô nghĩa.
   - Review không phải bằng tiếng Việt (sử dụng thư viện nhận diện ngôn ngữ).
   - Review trùng lặp nội dung hoàn toàn từ cùng một nguồn.
   - Review không chứa thông tin trải nghiệm (quá ngắn < 3 từ như "tốt", "ok", "app tệ").
+  - *Trạng thái thực tế:* `scripts/process_reviews.py` chạy chính thức không loại bỏ review nào — cả 300 review cào được đều được gán nhãn và tính vào N, kể cả review ngắn/vô nghĩa (vd "tót" `GP-NOW-0095`, "ok le" `GP-GRAB-0047`). Hệ quả: các % trên N=300 bị review vô nghĩa pha loãng như nhau ở mọi biến nên so sánh tương đối giữa các biến vẫn hợp lệ; hạn chế này đã ghi ở `data-mining.md` §5.
 
 ## 4. Quy tắc đạo đức dữ liệu & Ẩn danh (Privacy & Compliance)
 - Tuân thủ quy định tại `AGENTS.md`:

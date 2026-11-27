@@ -166,7 +166,7 @@ def main() -> int:
     q5_counts = {}
     for r in valid:
         q5_counts[r.get("q5", "không rõ")] = q5_counts.get(r.get("q5", "không rõ"), 0) + 1
-    for k in ["Có cả hai trường hợp", "Chỉ có người dị ứng thực phẩm", "Chỉ có người ăn chay", "Không có trường hợp nào", "Không rõ"]:
+    for k in ["Có cả hai trường hợp", "Chỉ có người dị ứng thực phẩm", "Không có trường hợp nào", "Không rõ"]:
         if k in q5_counts:
             print(f"| {k} | {q5_counts[k]}/{n} | {format_pct(q5_counts[k], n)} |")
     has_diet = sum(c for k, c in q5_counts.items() if k in ("Có cả hai trường hợp", "Chỉ có người dị ứng thực phẩm", "Chỉ có người ăn chay"))

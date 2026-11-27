@@ -15,7 +15,7 @@
 
 - **Đào data:** Mẫu số $N = 300$ review đã gán nhãn trọn vẹn (mỗi ứng dụng 100 review mới nhất trên Google Play của Grab, Shopee, ShopeeFood). Có **15/300 (5.0%)** review phản ánh ít nhất 1 pain cốt lõi của bài toán (sai món/tự ý đổi món, ép nhận hàng, hoặc tranh chấp phụ phí/phí ship tăng cao làm đội ngân sách). Riêng trên ứng dụng chuyên giao đồ ăn ShopeeFood (Now), tỷ lệ gặp pain cốt lõi là **6/100 (6.0%)**.
 - **Phỏng vấn:** 3/3 người gặp *(n nhỏ không ghi %)* · số lần / tháng: P1 ~6, P2 4, P3 ~8 · mỗi lần mất 15–25 phút
-- **Khảo sát:** n = 21 phiếu (Google Form, gửi nhóm lớp L3A + lớp khác, 27/11/2026) · 16/21 (76,2%) đúng người dùng (từng đặt hộ nhóm ≥4 người trong 6 tháng qua) · trong 16 người đó: 13/16 (81,2%) từng gặp ≥1 sự cố khi đặt hộ; 8/16 (50,0%) từng gặp đúng loại sự cố của giả thuyết (sai món / chay-dị ứng nhận món không ăn được / vượt ngân sách vì quên phí ship); ước lượng cho "trong 2 tháng qua" (qua mốc lần đặt gần nhất, vì câu 7 hỏi "từng gặp"): 4/16 (25,0%). Cách chọn món phổ biến nhất: để mỗi người tự chọn rồi gom đơn (12/16) · nhóm có người chay/dị ứng: 7/16 (43,8%) · thời gian xử lý sự cố (có số): trung vị 5 phút.
+- **Khảo sát:** n = 21 phiếu (Google Form, gửi nhóm lớp L3A + lớp khác, 27/11/2026) · 16/21 (76,2%) đúng người dùng (từng đặt hộ nhóm ≥4 người trong 6 tháng qua) · trong 16 người đó: 13/16 (81,2%) từng gặp ≥1 sự cố khi đặt hộ; 8/16 (50,0%) từng gặp đúng loại sự cố của giả thuyết (sai món / chay-dị ứng nhận món không ăn được / vượt ngân sách vì quên phí ship); ước lượng cho "trong 2 tháng qua" (qua mốc lần đặt gần nhất, vì câu 7 hỏi "từng gặp"): 4/16 (25,0%). Cách chọn món phổ biến nhất: để mỗi người tự chọn rồi gom đơn (12/16) · nhóm có người chay/dị ứng: 7/16 (43,8%) · thời gian xử lý sự cố (có số): trung vị 5 phút. **Hạn chế dữ liệu:** 3/16 phiếu có quy mô nhóm bất thường lớn (25 / 50 / 90 người — phiếu 9, 12, 21; phiếu 90 người nằm trong nhóm 8/16 của điều kiện giả thuyết), nghi là đặt theo sự kiện/tổ chức chứ không phải nhóm bạn 4–6 người như lát cắt; các con số trên giữ nguyên, không loại phiếu nào.
 
 Phỏng vấn nhiều vai thì đếm theo từng vai, không cộng chung.
 
@@ -62,7 +62,7 @@ Giả thuyết ở `evidence/hypothesis.md`: **đúng một phần — đúng h�
 - **Pain có thật và phổ biến:** 81,2% (13/16) người khảo sát từng gặp ≥1 sự cố; 3/3 người phỏng vấn đều có sự cố thật với hậu quả (người ăn bỏ phần, bỏ bữa chung 2–3 tuần, phải gấp thêm tiền).
 - **Điều phải đổi trong giả thuyết:** pain lớn nhất, theo cả khảo sát lẫn phỏng vấn, là khâu **gom lựa chọn và yêu cầu của từng người** (56,2% câu "khó chịu nhất"), không phải khâu kiểm giỏ như nhóm nghĩ ban đầu — đây là giải thích khác (a). Pain **kiểm món theo ràng buộc chay/dị ứng** có thật nhưng chỉ bùng khi **nhóm có người chay/dị ứng** (7/16 khảo sát) và **đổi quán mới** (giải thích khác (b), P2) — và menu thường không đủ thông tin để kiểm (P2: phải nhắn hỏi quán). Pain **phí ship/vượt ngân sách** là sự cố đơn lẻ phổ biến nhất ở cả 3 nguồn.
 
-**Điều vẫn chưa biết:** tần suất đặt/tháng của người khảo sát (câu 2 chỉ hỏi "đã từng chưa"); thời gian mỗi lần đặt hộ (khảo sát không hỏi, chỉ có phỏng vấn: 15–25 phút); mốc thời gian chính xác của từng sự cố (cần khảo sát lại câu 7 theo "trong 2 tháng qua" nếu muốn kiểm chặt điều kiện 2).
+**Điều vẫn chưa biết:** tần suất đặt/tháng của người khảo sát (câu 2 chỉ hỏi "đã từng chưa"); thời gian mỗi lần đặt hộ (khảo sát không hỏi, chỉ có phỏng vấn: 15–25 phút); mốc thời gian chính xác của từng sự cố (cần khảo sát lại câu 7 theo "trong 2 tháng qua" nếu muốn kiểm chặt điều kiện 2); quy mô nhóm bất thường ở 3 phiếu khảo sát (25 / 50 / 90 người) — cần hỏi lại để tách nhóm sự kiện/tổ chức khỏi nhóm bạn như lát cắt.
 
 ## Lịch hẹn (dùng cho CP2 — chỉ ghi vai và giờ, không tên)
 
@@ -70,6 +70,8 @@ Giả thuyết ở `evidence/hypothesis.md`: **đúng một phần — đúng h�
 
 | Vai | Giờ hẹn | Đã xong? |
 |---|---|---|
-| Bạn hay đặt hộ nhóm ≥4 người (P1) | 18:00 27/11/2026 | ☑ |
-| Bạn từng đặt hộ và nhóm có người ăn chay (P2) | 18:30 27/11/2026 | ☑ |
-| Bạn từng đặt hộ và nhóm có người dị ứng (P3) | 19:00 27/11/2026 | ☑ |
+| Bạn hay đặt hộ nhóm ≥4 người (P1) | 17:10 27/11/2026 | ☑ |
+| Bạn từng đặt hộ và nhóm có người ăn chay (P2) | 17:12 27/11/2026 | ☑ |
+| Bạn từng đặt hộ và nhóm có người dị ứng (P3) | 17:14 27/11/2026 | ☑ |
+
+> Ba buổi diễn ra quãng 17:00–17:15 ngày 27/11; giờ trong bảng khớp đúng mốc ghi ở tiêu đề từng file `P1.md`–`P3.md` (bảng này chốt sau buổi cuối, khi commit lúc 17:52).

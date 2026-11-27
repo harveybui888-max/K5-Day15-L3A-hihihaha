@@ -140,7 +140,8 @@ flowchart TD
 
 | Thời điểm | Đổi gì | Vì sao (trỏ về câu thử / lỗi / bằng chứng nào) |
 |---|---|---|
-| 27/11 18:10 (trước CP2) | Điền số bằng chứng thật vào §1, §2 (impact), thêm 3 kịch bản §5 và 9 câu thử B16–B24 từ người dùng | Khảo sát n=21 + P1–P3 xong 27/11 (`evidence/summary.md`); bộ câu thử cần ≥1/3 câu từ người dùng. Không đổi chuẩn "đạt" §7 và `metric_spec.yaml` |
+| 27/11 18:08 (trước CP2) | Điền số bằng chứng thật vào §1, §2 (impact), thêm 3 kịch bản §5 và 9 câu thử B16–B24 từ người dùng | Khảo sát n=21 + P1–P3 xong 27/11 (`evidence/summary.md`); bộ câu thử cần ≥1/3 câu từ người dùng. Không đổi chuẩn "đạt" §7 và `metric_spec.yaml` |
+| 27/11 18:34 (trước CP2) | Sửa nhất quán sau audit nội bộ: `sampling-methodology.md` §3 khai báo rõ tiêu chí loại trừ chỉ đề xuất, không áp dụng (giữ N=300); `data-mining.md` ghi rõ cửa sổ crawl 26–27/11 và mức đảm bảo thứ tự giả thuyết–data (mục 5, điểm 4); `summary.md` thêm hạn chế 3 phiếu quy mô 25/50/90 người, bảng lịch hẹn phỏng vấn căn về giờ trong header P1–P3 (17:10–17:14); bỏ option không có trong form khỏi `count_survey.py`; `docs/d2-run.md` ghi chú `run-mock.csv`/`run-try.csv` là bản chạy bộ 15 câu cũ | Audit nội bộ phát hiện tài liệu phương pháp lệch với dữ liệu và mâu thuẫn giờ phỏng vấn; không đổi bất kỳ số bằng chứng, chuẩn "đạt" §7, `metric_spec.yaml` hay câu thử nào |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 

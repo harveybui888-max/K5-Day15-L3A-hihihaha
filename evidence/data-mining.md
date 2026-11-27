@@ -14,7 +14,7 @@
      - 8 bài viết, thảo luận nhóm tài xế/người bán công khai và trang trợ giúp của Grab, ShopeeFood (xem chi tiết mục 4b).
   2. **(b) Dữ liệu review công khai Google Play do nhóm cào thực tế:**
      - Review tiếng Việt trên Google Play Store tại Việt Nam (`country='vn'`, `lang='vi'`) của 3 ứng dụng: **Grab** (`com.grabtaxi.passenger`), **Shopee** (`com.shopee.vn`), và **ShopeeFood (Now)** (`com.deliverynow`).
-     - Thu thập ngày **26–27/11/2026**, sắp xếp mới nhất (`Sort.NEWEST`), lấy phân bố tự nhiên 1–5 sao.
+     - Thu thập trong cửa sổ **26–27/11/2026** — review mới nhất trong mẫu có ngày 26/11/2026 nên lần cào không thể sớm hơn ngày đó; script không ghi mốc giờ chạy nên thời điểm hoàn tất chính xác không truy vết được (xem mục 5, điểm 4). Sắp xếp mới nhất (`Sort.NEWEST`), lấy phân bố tự nhiên 1–5 sao.
 - **Quy mô mẫu & Mẫu số (N):**
   - Đã cào và **gán nhãn trọn vẹn TOÀN BỘ 300 review** (mỗi app đúng 100 review) lưu tại `evidence/reviews_cleaned.csv` và `evidence/reviews_sample.csv`.
   - Mẫu số: **$N = 300$** (Grab: 100, Shopee: 100, ShopeeFood: 100).
@@ -112,6 +112,7 @@ Từ điển cột của `evidence/reviews_cleaned.csv`:
 Data đào từ review công khai trên Google Play cho biết người dùng **phàn nàn điều gì về nền tảng/ứng dụng**, nhưng **chưa thể hiện đầy đủ toàn bộ hành vi vi tế của bài toán Track D2**:
 1. **Selection Bias & Kênh phản ánh:** Review trên app store thường phản ánh các lỗi hạ tầng hệ thống (app lag, tài xế ghép đơn, tiền ship, mã giảm giá). Vấn đề "bạn trong nhóm bị dị ứng đậu phộng hoặc ăn chay" xảy ra ở khâu nội bộ nhóm bạn và ghi chú với quán ăn, người dùng hiếm khi lên kho ứng dụng Google Play để viết review về việc này (kết quả ghi nhận 0/300 review nhắc trực tiếp tới dị ứng thực phẩm).
 2. **Thiếu ngữ cảnh người đặt hộ:** Review công khai không phân tách được ai là "trùm" đặt hộ cho cả nhóm 4–6 bạn sinh viên sau giờ học.
-3. **Độ nhạy của từ khoá:** Nếu chỉ dựa vào review app, tỷ lệ gặp pain cốt lõi là 5.0% (15/300) đến 6.0% (trên ShopeeFood).
+3. **Độ nhạy của từ khoá:** Nếu chỉ dựa trên review app, tỷ lệ gặp pain cốt lõi là 5.0% (15/300) đến 6.0% (trên ShopeeFood).
+4. **Thứ tự thời gian giả thuyết ↔ data review:** cửa sổ cào 26–27/11 chồng lên giờ viết giả thuyết (15:05 ngày 27/11, commit `e33c81f`) — không loại trừ được nguyên liệu thô tồn tại trước khi viết giả thuyết. Mức đảm bảo hiện có: (i) `evidence/hypothesis.md` không bị sửa sau 15:05 (git log: thay đổi cuối lúc 15:05:27, kể từ đó không đụng đến); (ii) file data + bảng số đếm mới được đưa vào repo lúc 17:52 (commit `6213df0`) — sau giả thuyết; (iii) hai ngưỡng "Mình đúng nếu thấy" giữ nguyên khi khảo sát ra đúng 50,0% (từng gặp) và 25,0% (trong 2 tháng — KHÔNG ĐẠT), không có dấu hiệu hạ ngưỡng cho khớp.
 
 $\rightarrow$ **Kết luận hành động:** Cần sử dụng kết quả phỏng vấn sâu ($N \ge 3$) tại `evidence/interviews/` và khảo sát trực tiếp sinh viên ($N \ge 20$) tại `evidence/survey/` để đo lường chính xác các vi phạm chay/dị ứng xảy ra trong nhóm chat và khâu chọn món thủ công.
