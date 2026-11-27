@@ -12,6 +12,6 @@ Workflow đọc menu giả, lọc lựa chọn theo từng người, kiểm tra 
 
 Dùng cùng định dạng JSON trong ô `input` của benchmark để chạy qua `answer(text)`. Menu dùng để chạy thử ở `data/menu-demo.json`. Khi nhóm chốt menu chung, giữ các trường mã món, giá, trạng thái chay, dị nguyên và tiếp xúc chéo, đồng thời cập nhật danh sách dị nguyên mà dữ liệu thực sự bao phủ. Model thật được nối ở CP3.
 
-## Bản chạy lưu sẵn trong repo
+## Bản chạy lưu sẵn ở máy (không commit)
 
-`eval/run-mock.csv` (chạy 16:36) và `eval/run-try.csv` (chạy 16:43) ngày 27/11 là hai bản chạy trên **bộ 15 câu đầu**, trước khi benchmark mở rộng lên 24 câu lúc 18:08. Hai file giữ nguyên làm bằng chứng khung mock đã chạy được trước CP2, **không dùng để chấm điểm**; chạy lại sau 18:08 sẽ đi đủ 24 câu và được ghi vào `run-1.csv`, `run-2.csv`… (bản mock mới đè lên `run-mock.csv` nhưng không được đánh số).
+`eval/run-mock.csv` (chạy 16:36) và `eval/run-try.csv` (chạy 16:43) ngày 27/11 là hai bản chạy trên **bộ 15 câu đầu**, trước khi benchmark mở rộng lên 24 câu lúc 18:08. Hai file (cùng `run-fake.csv` và `traces/run-*.jsonl`) nằm trong `.gitignore` theo luật đề: lượt không tính chỉ giữ ở máy làm bằng chứng khung mock đã chạy được trước CP2, **không dùng để chấm điểm**; chạy lại sau 18:08 sẽ đi đủ 24 câu và bản chấm thật được ghi vào `run-1.csv`, `run-2.csv`… — loại này **phải commit** trước hạn.
