@@ -1,0 +1,10 @@
+{
+  "restaurant": "Quán Mẫu D2",
+  "delivery_fee": 15000,
+  "items": [
+    {"id": "com-ga", "name": "Cơm gà", "price": 48000, "vegetarian": false, "allergens": ["soy"], "cross_contact": []},
+    {"id": "bun-chay", "name": "Bún nấm chay", "price": 45000, "vegetarian": true, "allergens": ["soy"], "cross_contact": []},
+    {"id": "com-nam", "name": "Cơm nấm chay", "price": 52000, "vegetarian": true, "allergens": ["soy"], "cross_contact": ["peanut"]},
+    {"id": "bun-dau-phong", "name": "Bún sốt đậu phộng", "price": 42000, "vegetarian": true, "allergens": ["peanut"], "cross_contact": []}
+  ]
+}

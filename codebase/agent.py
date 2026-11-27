@@ -1,29 +1,116 @@
-"""Luồng chính của bản chạy thử — NHÓM VIẾT. Điền ở guide bước 3.2.
+"""Luồng lập giỏ D2 cho CP2. Phần triển khai: Bùi Quang Huy."""
+import json
 
-`python run.py`, `python run.py eval` và `python run.py simulate` đều gọi answer(text).
-
-Hợp đồng:
-    answer(text: str) -> dict có khoá "output" (str): kết quả đưa cho người dùng.
-    Token, tên model, số lần gọi model / công cụ: khung tự đếm qua call_model và @tool — không cần trả.
-    Bộ chạy gửi NGUYÊN ô input của câu thử vào text. Dữ liệu nền (bài học, thông báo, lịch…)
-    do luồng của nhóm tự đọc qua công cụ trong tools.py.
-
-Hình dạng: đúng như sơ đồ ở spec.md §4 (guide bước 2.2) — workflow cố định, một agent, hay nhiều agent.
-Khung dưới đây là một workflow 2 bước VÍ DỤ, chỉ để luồng chạy hết từ trước CP2. Thay bằng luồng của nhóm.
-Nếu viết vòng lặp agent (AI tự chọn bước tiếp): đặt giới hạn MAX_STEPS và ghi lý do dừng bằng note("dừng: …").
-"""
 from ai import call_model
-from tools import search_example
-from tracing import note  # noqa: F401
+from tools import load_menu
+from tracing import note
 
-SYSTEM = ""     # NHÓM VIẾT: hướng dẫn hệ thống cho model (vai trò, phạm vi, khi nào nói "không có")
-MAX_STEPS = 5   # dùng khi viết vòng lặp agent
+MAX_PEOPLE = 6
+SUPPORTED_ALLERGENS = {"peanut", "soy"}
+DEMO_REQUEST = {
+    "budget": 300000,
+    "people": [{"vegetarian": True}, {"avoid": ["peanut"]}, {}, {}, {}],
+}
+SYSTEM = (
+    "Chọn đúng một mã món cho mỗi người theo thứ tự đầu vào. "
+    "Chỉ trả JSON dạng {\"items\":[\"ma-mon\"]}. Chỉ dùng mã trong danh sách "
+    "phù hợp của từng người và tính tổng giá gồm phí giao."
+)
+INPUT_HELP = (
+    'Nhập JSON một dòng, ví dụ {"budget":300000,"people":'
+    '[{"vegetarian":true},{"avoid":["peanut"]},{},{},{}]}, hoặc nhập demo. '
+    'Dùng mã dị nguyên như peanut, soy. Ngân sách tính bằng đồng.'
+)
+
+
+def parse_request(text: str) -> dict:
+    request = DEMO_REQUEST if text.strip().lower() == "demo" else json.loads(text)
+    if not isinstance(request, dict) or set(request) != {"budget", "people"}:
+        raise ValueError
+    budget, people = request["budget"], request["people"]
+    if type(budget) is not int or budget <= 0:
+        raise ValueError
+    if not isinstance(people, list) or not 1 <= len(people) <= MAX_PEOPLE:
+        raise ValueError
+    for person in people:
+        if not isinstance(person, dict) or set(person) - {"vegetarian", "avoid"}:
+            raise ValueError
+        if type(person.get("vegetarian", False)) is not bool:
+            raise ValueError
+        avoid = person.get("avoid", [])
+        if not isinstance(avoid, list) or any(
+            not isinstance(name, str) or not name.strip() for name in avoid
+        ):
+            raise ValueError
+    return request
+
+
+def eligible(item: dict, person: dict) -> bool:
+    if person.get("vegetarian") and item.get("vegetarian") is not True:
+        return False
+    avoid = {name.strip().casefold() for name in person.get("avoid", [])}
+    if not avoid:
+        return True
+    if not avoid <= SUPPORTED_ALLERGENS:
+        return False
+    allergens = item.get("allergens")
+    cross_contact = item.get("cross_contact")
+    if not isinstance(allergens, list) or not isinstance(cross_contact, list):
+        return False
+    known = {name.casefold() for name in allergens + cross_contact}
+    return avoid.isdisjoint(known)
+
+
+def model_choices(text: str, options: list) -> list | None:
+    try:
+        proposal = json.loads(text)["items"]
+    except (ValueError, TypeError, KeyError):
+        return None
+    if not isinstance(proposal, list) or len(proposal) != len(options):
+        return None
+    chosen = [
+        next((item for item in candidates if item["id"] == item_id), None)
+        for item_id, candidates in zip(proposal, options)
+    ]
+    return None if any(item is None for item in chosen) else chosen
 
 
 def answer(text: str) -> dict:
-    # Bước 1 (ví dụ): lấy căn cứ từ dữ liệu / công cụ của bài toán
-    found = search_example(text)
-    context = "\n".join("[%s] %s" % (p["code"], p["text"]) for p in found)
-    # Bước 2 (ví dụ): model quyết định dựa trên căn cứ
-    reply = call_model(SYSTEM, "Căn cứ:\n%s\n\nĐầu vào của người dùng:\n%s" % (context, text))
-    return {"output": reply["text"]}
+    try:
+        request = parse_request(text)
+    except ValueError:
+        note("dừng: đầu vào thiếu hoặc sai định dạng")
+        return {"output": INPUT_HELP}
+
+    menu = load_menu()
+    fee, budget = menu["delivery_fee"], request["budget"]
+    options = [
+        [item for item in menu["items"] if eligible(item, person)]
+        for person in request["people"]
+    ]
+    if any(not candidates for candidates in options):
+        note("dừng: thiếu món phù hợp")
+        return {"output": "Menu mẫu thiếu món phù hợp cho ít nhất một người. Hãy đổi quán hoặc bổ sung dữ liệu món."}
+
+    cheapest = [min(candidates, key=lambda item: item["price"]) for candidates in options]
+    minimum = sum(item["price"] for item in cheapest) + fee
+    if minimum > budget:
+        note("dừng: chi phí tối thiểu vượt ngân sách")
+        return {"output": f"Giỏ phù hợp rẻ nhất là {minimum:,} đ (gồm phí giao), vượt ngân sách {budget:,} đ."}
+
+    context = {"budget": budget, "delivery_fee": fee, "options": options}
+    response = call_model(SYSTEM, json.dumps(context, ensure_ascii=False))
+    chosen = model_choices(response["text"], options)
+    if chosen is None or sum(item["price"] for item in chosen) + fee > budget:
+        note("đề xuất model không hợp lệ, dùng giỏ rẻ nhất đã kiểm")
+        chosen = cheapest
+
+    total = sum(item["price"] for item in chosen) + fee
+    lines = [f"Giỏ nháp từ menu giả của {menu['restaurant']}"]
+    lines.extend(
+        f"Người {index}: {item['name']} ({item['id']}) — {item['price']:,} đ"
+        for index, item in enumerate(chosen, start=1)
+    )
+    lines.append(f"Phí giao: {fee:,} đ · Tổng: {total:,} đ / ngân sách {budget:,} đ.")
+    lines.append("Người đặt duyệt giỏ. Với dị ứng, xác nhận thành phần và nguy cơ tiếp xúc chéo với quán trước khi đặt.")
+    return {"output": "\n".join(lines)}
