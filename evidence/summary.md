@@ -7,39 +7,41 @@
 
 | Nguồn | Đạt ngưỡng? | File |
 |---|---|---|
-| Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☐ *(đã có 8 ví dụ nguồn công khai + 2 số có nguồn ở `data-mining.md`; còn gắn nhãn 30 review Google Play)* | `evidence/data-mining.md` |
-| Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☐ *(đã có kịch bản 7 câu ở `interviews/cau-hoi-phong-van.md`; đang hẹn người)* | `evidence/interviews/P1.md`… |
+| Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☑ (Đạt: N=300, 15/300 gặp pain cốt lõi, 6 ví dụ có ID + 8 bài viết công khai có link) | `evidence/data-mining.md` |
+| Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☐ *(đã có kịch bản 7 câu ở `interviews/cau-hoi-phong-van.md`; đang hẹn phỏng vấn)* | `evidence/interviews/P1.md`… |
 | Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | ☐ *(đã có 10 câu ở `survey/questions.md`; đang gửi form)* | `evidence/survey/` |
 
 ## 2. Số chính
 
-- Đào data: __/__ (__%) …
-- Phỏng vấn: __/3 người gặp *(n nhỏ không ghi %)* · số lần / tháng: P1 __, P2 __, P3 __ · mỗi lần mất __–__ phút
-- Khảo sát: n = __ · __/__ (__%) …
+- **Đào data:** Mẫu số $N = 300$ review đã gán nhãn trọn vẹn (mỗi ứng dụng 100 review mới nhất trên Google Play của Grab, Shopee, ShopeeFood). Có **15/300 (5.0%)** review phản ánh ít nhất 1 pain cốt lõi của bài toán (sai món/tự ý đổi món, ép nhận hàng, hoặc tranh chấp phụ phí/phí ship tăng cao làm đội ngân sách). Riêng trên ứng dụng chuyên giao đồ ăn ShopeeFood (Now), tỷ lệ gặp pain cốt lõi là **6/100 (6.0%)**.
+- **Phỏng vấn:** __/3 người gặp *(n nhỏ không ghi %)* · số lần / tháng: P1 __, P2 __, P3 __ · mỗi lần mất __–__ phút
+- **Khảo sát:** n = __ · __/__ (__%) …
 
 Phỏng vấn nhiều vai thì đếm theo từng vai, không cộng chung.
 
 | | Vai | Gặp pain? | Số lần / 1 tháng qua | Lần gần nhất mất | Đang xoay xở bằng |
 |---|---|---|---|---|---|
-| P1 | | | | | |
-| P2 | | | | | |
-| P3 | | | | | |
+| P1 | Bạn hay đặt hộ nhóm ≥4 người | | | | |
+| P2 | Bạn từng đặt hộ và nhóm có người ăn chay | | | | |
+| P3 | Bạn từng đặt hộ và nhóm có người dị ứng | | | | |
 
 ## 3. ≥5 trích dẫn hoặc ví dụ nguyên văn (có nguồn, bỏ tên)
 
-1. "…" — P_ / dòng data __ / phiếu khảo sát __
-2.
-3.
-4.
-5.
+1. *"dùng đc 2,3 tháng là app ko cho 1 cái mã giảm giá, miễn phí ship nào. Toàn pk đặt trên 100k ms có mã, bất tiện cho những ai ở một mk, ít bạn bè ở gần"* — Dòng `GP-GRAB-0090` (Google Play, Grab, 2★)
+2. *"quá tệ, shop không có hàng vẫn giao loại ko đúng, ko cho hủy đơn, ép người mua nhận hàng, quá gian dối"* — Dòng `GP-NOW-0052` (Google Play, ShopeeFood, 1★)
+3. *"để giá thấp xong bấm vào mua vẫn giá thấp r đến lúc thanh toán thì giá lại cao???? là sao nữa shopee ơi? để giá 1 đằng nhưng thanh toán 1 nẻo hả?"* — Dòng `GP-SHOPEE-0003` (Google Play, Shopee, 1★)
+4. *"App càng ngày càng tệ, nặng máy và hay văng ra ngoài, đặt xe toàn báo lỗi. Tệ, quá tệ, giao đồ ăn quá lâu. giá đẩy cao hơn mấy app đồ ăn khác"* — Dòng `GP-GRAB-0010` (Google Play, Grab, 1★)
+5. *"phí giao cắn quá cao"* — Dòng `GP-NOW-0089` (Google Play, ShopeeFood, 1★)
+6. *"ok nhưng đặt không được nhiều đơn cùng lúc"* — Dòng `GP-NOW-0017` (Google Play, ShopeeFood, 5★)
 
 ## 4. Các nguồn có khớp nhau không
 
-Data nói __; người dùng nói __. Khớp / lệch ở đâu, vì sao: __
+- **Đào data công khai:** Cho thấy rõ các vấn đề về **đội chi phí/phí ship/voucher ảo** (12/300 review = 4.0%) và **quán giao sai món/ép nhận khi hết món** (4/300 review = 1.3%). Tuy nhiên, dữ liệu review Google Play Store hoàn toàn **không ghi nhận trường hợp vi phạm dị ứng/ăn chay (0/300)** do người dùng chỉ phản ánh lỗi vận hành của app/tài xế lên chợ ứng dụng chứ không phản ánh việc trao đổi nội bộ giữa các thành viên trong nhóm ăn.
+- **Người dùng (Phỏng vấn & Khảo sát):** Sẽ là nguồn dữ liệu quyết định để kiểm tra khâu vi phạm dị ứng/chay trong nhóm chat khi người đặt hộ tự dò menu và tự nhớ ràng buộc của từng bạn.
 
 ## 5. Kết luận
 
-Giả thuyết ở `evidence/hypothesis.md`: **đúng / sai / phải đổi** — vì __. Điều vẫn chưa biết: __
+Giả thuyết ở `evidence/hypothesis.md`: **Cần bổ sung và kiểm chứng bằng khảo sát** — Dữ liệu đào công khai xác nhận pain point về **phí ship / đội giá ngoài dự kiến** và **rủi ro giao sai món/sửa đơn**, nhưng khâu ràng buộc ăn kiêng/dị ứng của từng cá nhân là hành vi vi mô trong nhóm chat cần được chứng minh bằng khảo sát $\ge 20$ bạn trong lớp.
 
 ## Lịch hẹn (dùng cho CP2 — chỉ ghi vai và giờ, không tên)
 
@@ -47,6 +49,6 @@ Giả thuyết ở `evidence/hypothesis.md`: **đúng / sai / phải đổi** �
 
 | Vai | Giờ hẹn | Đã xong? |
 |---|---|---|
-| Bạn hay đặt hộ nhóm ≥4 người (P1) | __ | ☐ |
-| Bạn từng đặt hộ và nhóm có người ăn chay (P2) | __ | ☐ |
-| Bạn từng đặt hộ và nhóm có người dị ứng (P3) | __ | ☐ |
+| Bạn hay đặt hộ nhóm ≥4 người (P1) | 18:00 27/11/2026 | ☐ |
+| Bạn từng đặt hộ và nhóm có người ăn chay (P2) | 18:30 27/11/2026 | ☐ |
+| Bạn từng đặt hộ và nhóm có người dị ứng (P3) | 19:00 27/11/2026 | ☐ |
