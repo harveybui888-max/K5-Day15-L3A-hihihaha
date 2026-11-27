@@ -79,13 +79,13 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 | Thành phần | Thật / Giả | Ghi chú |
 |---|---|---|
-| Lời gọi AI ở quyết định trung tâm | **Giả ở CP2** → Thật (bắt buộc từ CP3) | Model: chưa chọn — nối theo docs/connect-model.md tối 27/11 |
+| Lời gọi AI ở quyết định trung tâm | **Thật** (từ CP3) | Model `gemini-3.6-flash` qua Gemini REST API (`codebase/ai.py`), đo token thật từ `usageMetadata` |
 | Menu quán (data/menu-demo.json) | Giả (nhóm dựng) | "Quán Mẫu D2", 4 món, 2 dị nguyên peanut/soy — xem data/DATA_CARD.md |
 | Lọc ràng buộc chay/dị ứng, tổng tiền gồm phí giao | **Thật** (kiểm bằng code) | codebase/agent.py — không để model tự kiểm bằng lời |
 
 ## Dùng AI vào việc gì
 
-Nhóm dùng coding agent (ZCode) để triển khai luồng `codebase/`, soạn câu thử, metric và các mục hồ sơ (`spec.md` §3–§7, `eval/README.md`, `data/DATA_CARD.md`); dùng AI chat khi cần diễn đạt lại tiếng Việt cho gọn. Trước CP2 dùng thêm Claude Code để rà chéo số khảo sát với `summary.md` và chuyển tình huống phiếu khảo sát / phỏng vấn thành câu thử B16–B24. Mỗi thay đổi do thành viên người thật đọc lại, đội trưởng duyệt trước khi commit; bằng chứng pain (khảo sát, phỏng vấn, review) do nhóm tự thu, không dùng AI bịa. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
+Nhóm dùng coding agent (ZCode) để triển khai luồng `codebase/`, soạn câu thử, metric và các mục hồ sơ (`spec.md` §3–§7, `eval/README.md`, `data/DATA_CARD.md`); dùng AI chat khi cần diễn đạt lại tiếng Việt cho gọn. Trước CP2 dùng thêm Claude Code để rà chéo số khảo sát với `summary.md` và chuyển tình huống phiếu khảo sát / phỏng vấn thành câu thử B16–B24. Giai đoạn CP3 dùng Antigravity để hỗ trợ nối Gemini REST API trong `codebase/ai.py` và rà soát kết quả đánh giá lượt 1 (`eval/run-1.csv`). Mỗi thay đổi do thành viên người thật đọc lại, đội trưởng duyệt trước khi commit; bằng chứng pain (khảo sát, phỏng vấn, review) do nhóm tự thu, không dùng AI bịa. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
 
 ____
 
@@ -119,5 +119,5 @@ ____
 | 4 | Bản chạy thử làm trọn lát cắt | `codebase/` · lệnh ở mục "Lệnh" |
 | 5 | Định nghĩa "tốt" + bộ câu thử | `data/DATA_CARD.md` · `eval/` |
 | 6 | Mô phỏng chi phí khi dùng thật | `cost/` |
-| 7 | Slide + demo + video dự phòng | `demo-slides.pdf` ở thư mục gốc · link video: ____ |
+| 7 | Slide + demo + video dự phòng | `demo-slides.pdf` ở thư mục gốc · link video: https://drive.google.com/drive/folders/19ph9c5e6V_vHXx0DRvPStUxX5j90sfL5?usp=sharing |
 | + | *Bonus:* người dùng thử | `validation/log.md` |

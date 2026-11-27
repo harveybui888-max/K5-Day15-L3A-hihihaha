@@ -35,11 +35,11 @@ Menu quán giả "Quán Mẫu D2" (`data/menu-demo.json`): 4 món có đủ trư
 
 | Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
 |---|---|---|---|---|---|---|
-| 1 | | | | __/__ | | |
+| 1 | `run-1@20261127-192316` | `gemini-3.6-flash` | Workflow cố định (`eligible` + kiểm tổng gồm phí giao + fallback giỏ rẻ nhất; `thinkingLevel=minimal`, 0 lỗi kỹ thuật) | 22/24 | 91,7% | Chưa đạt (`kho` 8/10) |
 | 2 | | | | __/__ | | |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
 
 ## 6. Lỗi chính
 
-Tóm 2–3 dòng từ `eval/report.md`: nhóm lỗi lớn nhất · đã sửa gì · còn lại gì.
+Lượt 1 (`run-1@20261127-192316`): nhóm lỗi trượt là **thông báo dị nguyên ngoài phạm vi dữ liệu còn chung chung** (2 câu `B08`, `B20` — in "thiếu món phù hợp" thay vì nêu rõ chưa có dữ liệu `shellfish` / `garlic`, `onion`). Ngoài ra, trace ghi nhận 2/10 câu `thuong` (`B16`, `B19`) đề xuất gốc của model vượt ngân sách (quên phí giao / vượt 2.000 đ) nhưng code fallback chặn kịp (0% vi phạm ở output cuối). Cả hai điểm là mục tiêu cải tiến cho lượt 2.

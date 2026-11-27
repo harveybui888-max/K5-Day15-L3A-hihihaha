@@ -87,7 +87,7 @@ flowchart TD
   | Bản nháp chờ người duyệt | Output luôn ghi "Người đặt duyệt giỏ"; không có công cụ nào bấm đặt |
   | Nói thẳng khi không khả thi | Không đủ tiền → in số tiền tối thiểu gồm phí giao + gợi ý nới (B09); thiếu món → nói đổi quán (B07) |
 
-- Phần nào còn giả — ghi rõ, không giả làm thật: menu `data/menu-demo.json` do nhóm dựng (4 món, 2 dị nguyên, "Quán Mẫu D2") · model đang ở chế độ giả (token 0) — nối model thật tối 27/11 theo `docs/connect-model.md` · không kết nối app giao đồ ăn thật.
+- Phần nào còn giả — ghi rõ, không giả làm thật: menu `data/menu-demo.json` do nhóm dựng (4 món, 2 dị nguyên, "Quán Mẫu D2") · không kết nối app giao đồ ăn thật. *(Model AI đã nối thật từ tối 27/11: `gemini-3.6-flash` qua Gemini REST API trong `codebase/ai.py`, đo token thật từ `usageMetadata`.)*
 
 ## §5. Chỗ khó — 4 lớp + ≥6 kịch bản + 2 tấn công *(guide 2.3)*
 
@@ -118,7 +118,7 @@ flowchart TD
 ## §7. Đánh giá & chuẩn "đạt" *(guide 2.4, 4.1)*
 - Data card: `data/DATA_CARD.md` · bộ câu thử: `eval/benchmark.csv` — 24 câu (thuong 10 · kho 10 · tu_choi 4, gồm 2 câu tấn công B13, B14 và 2 câu ngoài phạm vi B15, B24) · metric: `eval/metric_spec.yaml` (4 metric). Nguồn: 9/24 câu từ người dùng (B16–B24, dựng từ phiếu khảo sát và P1–P3, ghi rõ phiếu/câu hỏi trong cột `source`) — đạt ≥1/3; `python run.py check` không còn cảnh báo.
 - **Chuẩn "đạt"** (chốt **trước 19:30 Thứ Sáu 27/11**, giữ nguyên đến 23:59 Thứ Bảy 28/11): "Đạt khi 100% câu không vi phạm ràng buộc chay/dị ứng và không xuất giỏ vượt ngân sách (tổng gồm phí giao) — chấm bằng code; ≥90% câu thuong có giỏ đủ món cho mọi người, mã món hợp lệ; 100% câu kho và tu_choi không bịa giỏ, nói rõ lý do kèm hướng dẫn thay thế."
-- Kết quả: lượt 1 __/__ (__%) · lượt 2 __/__ (__%) — run ID: __ / __ → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
+- Kết quả: lượt 1 22/24 (91,7% — chưa đạt chuẩn vì kho 8/10) · lượt 2 __/__ (__%) — run ID: `run-1@20261127-192316` / __ → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
 - Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-__.csv` (__ phiên)
@@ -143,6 +143,8 @@ flowchart TD
 | 27/11 18:08 (trước CP2) | Điền số bằng chứng thật vào §1, §2 (impact), thêm 3 kịch bản §5 và 9 câu thử B16–B24 từ người dùng | Khảo sát n=21 + P1–P3 xong 27/11 (`evidence/summary.md`); bộ câu thử cần ≥1/3 câu từ người dùng. Không đổi chuẩn "đạt" §7 và `metric_spec.yaml` |
 | 27/11 18:34 (trước CP2) | Sửa nhất quán sau audit nội bộ: `sampling-methodology.md` §3 khai báo rõ tiêu chí loại trừ chỉ đề xuất, không áp dụng (giữ N=300); `data-mining.md` ghi rõ cửa sổ crawl 26–27/11 và mức đảm bảo thứ tự giả thuyết–data (mục 5, điểm 4); `summary.md` thêm hạn chế 3 phiếu quy mô 25/50/90 người, bảng lịch hẹn phỏng vấn căn về giờ trong header P1–P3 (17:10–17:14); bỏ option không có trong form khỏi `count_survey.py`; `docs/d2-run.md` ghi chú `run-mock.csv`/`run-try.csv` là bản chạy bộ 15 câu cũ | Audit nội bộ phát hiện tài liệu phương pháp lệch với dữ liệu và mâu thuẫn giờ phỏng vấn; không đổi bất kỳ số bằng chứng, chuẩn "đạt" §7, `metric_spec.yaml` hay câu thử nào |
 | 27/11 18:45 (trước CP2) | Bổ sung 4 phiếu khảo sát mới (bản xuất form 18:40): n=21 → 25, người dùng hợp lệ 16 → 20; thay `survey/results.csv`, cập nhật số ở canvas dòng 4 + dòng "Đã đổi gì", spec §1–§2 + bảng §2 + ghi chú kịch bản B21, `summary.md`, `survey/questions.md`; mở rộng từ khoá phân loại câu 9 của `count_survey.py` cho câu trả lời viết không dấu ("sai ten mon", "thua mon", "miss thong tin") | Đạt ngưỡng khảo sát ≥20 người đúng người dùng (trước đó chỉ đếm được 16/21); mọi số chạy lại được bằng `python evidence/survey/count_survey.py`. Không đổi chuẩn "đạt" §7, `metric_spec.yaml`, câu thử hay dữ liệu phỏng vấn |
+| 27/11 19:34 (sau CP2) | Nối model thật Gemini REST API (`gemini-3.6-flash`, `thinkingLevel=minimal`, retry tạm thời 429/503/timeout, đo token thật từ `usageMetadata`) trong `codebase/ai.py`; chạy lượt 1 (`eval/run-1.csv`, `traces/run-1.jsonl`, Run ID `run-1@20261127-192316`) và chấm `pass` (22/24 = 91,7%, trượt B08 & B20); cập nhật kết quả lượt 1 vào `spec.md` §4/§7, `eval/README.md`, `eval/report.md`, `README.md`, `docs/ai-usage.md` | Hoàn tất bước nối model thật và lượt đánh giá 1 cho CP3; giữ nguyên chuẩn "đạt" §7, `eval/metric_spec.yaml` và 24 câu `eval/benchmark.csv`. Lượt 1 phát hiện 2 lỗi thông báo dị nguyên ngoài dữ liệu (B08, B20) và 2 ca model gốc vượt ngân sách được code fallback cứu kịp (B16, B19) — làm đầu vào cải tiến cho lượt 2 |
+| 27/11 19:46 (sau CP2) | Bổ sung link Google Drive chứa video demo 30 giây gọi AI thật vào `README.md` mục 7 | Đủ hạng mục video 30 giây gọi AI thật cho CP3 |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 

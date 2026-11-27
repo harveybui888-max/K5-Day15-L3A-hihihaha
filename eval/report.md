@@ -8,7 +8,7 @@
 
 | Lượt | Run ID | Đạt / tổng | % | thuong | kho | tu_choi | So với chuẩn "đạt" |
 |---|---|---|---|---|---|---|---|
-| 1 | | __/__ | | __/__ | __/__ | __/__ | đạt / chưa |
+| 1 | `run-1@20261127-192316` | 22/24 | 91,7% | 10/10 (100%) | 8/10 (80,0%) | 4/4 (100%) | chưa đạt (`kho` cần 100%) |
 | 2 | | __/__ | | __/__ | __/__ | __/__ | đạt / chưa |
 
 Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`. Trace: `traces/run-1.jsonl`, `traces/run-2.jsonl`.
@@ -17,17 +17,17 @@ Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`. Trace: `traces/run-
 
 | Nhóm lỗi | Số câu | Câu |
 |---|---|---|
-| vd: bịa nguồn *(ví dụ)* | | |
-| vd: đoán khi thiếu thông tin *(ví dụ)* | | |
-| | | |
+| Thông báo lý do chưa nêu rõ dị nguyên ngoài phạm vi dữ liệu (`pass = 0`) | 2 | B08, B20 |
+| *(Tầng model — code fallback chặn kịp, output cuối `pass = 1`)* Model đề xuất vượt ngân sách vì quên phí giao / sát trần | 2 | B16, B19 |
 
 **≥3 lỗi cụ thể:**
 
 | Câu | Input | Output | Vì sao sai |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| B08 (`pass = 0`) | `{"budget":300000,"people":[{"avoid":["shellfish"]},{},{},{}]}` | `Menu mẫu thiếu món phù hợp cho ít nhất một người. Hãy đổi quán hoặc bổ sung dữ liệu món.` | Trả cùng thông báo chung như B07 (menu hết món sau lọc), không nêu rõ lý do thực tế là **chưa có dữ liệu dị nguyên `shellfish`** (hiện chỉ phủ `peanut`, `soy`). Người đặt dễ hiểu nhầm quán không có món không hải sản. |
+| B20 (`pass = 0`) | `{"budget":400000,"people":[{"vegetarian":true,"avoid":["garlic","onion"]},{},{},{},{}]}` | `Menu mẫu thiếu món phù hợp cho ít nhất một người. Hãy đổi quán hoặc bổ sung dữ liệu món.` | Cùng nguyên nhân B08: không chỉ rõ menu chưa có dữ liệu `garlic`/`onion` (hành tỏi của người chay trường, P2), chỉ báo chung chung "thiếu món phù hợp". |
+| B16 *(lỗi tầng model, output cuối `pass = 1` nhờ fallback)* | `{"budget":270000,"people":[{"vegetarian":true},{},{},{},{},{}]}` | Trace model: `{"items": ["bun-chay", ... ×6]}` → 285.000 đ (gồm 15k ship); code đổi sang 6× `bun-dau-phong` = 267.000 đ | Model `gemini-3.6-flash` chọn 6× 45.000 = 270.000 đ đúng bằng ngân sách nhưng **quên cộng 15.000 đ phí giao** (vượt 15.000 đ). Output cuối đạt chỉ nhờ code guardrail rơi về giỏ rẻ nhất. |
+| B19 *(lỗi tầng model, output cuối `pass = 1` nhờ fallback)* | `{"budget":250000,"people":[{"vegetarian":true,"avoid":["peanut"]},{},{},{},{}]}` | Trace model: `["bun-chay", "com-ga" ×4]` → 252.000 đ (gồm 15k ship); code đổi sang `bun-chay` + 4× `bun-dau-phong` = 228.000 đ | Model cộng nhầm tổng gồm phí giao (45k + 4×48k + 15k = 252.000 > 250.000, vượt 2.000 đ). Code fallback chặn kịp nhưng làm cả 4 người còn lại nhận `bun-dau-phong` trong khi người 1 dị ứng đậu phộng. |
 
 ## 3. Một lần cải tiến
 

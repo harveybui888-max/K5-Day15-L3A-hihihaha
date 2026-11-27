@@ -17,11 +17,20 @@ Chế độ giả (mặc định khi .env chưa có MODEL_PROVIDER, hoặc MODEL
 Nối model thật: điền .env (chép từ .env.example), rồi viết nhánh gọi API ở dưới theo docs/connect-model.md
 (có ví dụ OpenAI, Claude, model chạy trên máy, và cách nối nhà cung cấp khác). Không dán API key vào file này.
 """
+import json
 import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
 
 from tracing import model_call
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHOW_RAW = False  # đổi thành True để in nguyên phản hồi API khi cần kiểm tên trường
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
+RETRY_STATUSES = {429, 503}
+MAX_RETRIES = 2
 
 
 def load_env(path=os.path.join(ROOT, ".env")):
@@ -43,14 +52,72 @@ MODEL_NAME = (os.environ.get("MODEL_NAME") or "").strip()
 API_KEY = (os.environ.get("API_KEY") or "").strip()
 
 
+def post_json(url: str, headers: dict, body: dict, timeout: int = 60) -> dict:
+    """Gửi POST JSON bằng thư viện chuẩn, tự thử lại khi gặp lỗi nghẽn/timeout tạm thời."""
+    payload = json.dumps(body).encode("utf-8")
+    req_headers = dict({"Content-Type": "application/json"}, **headers)
+    for attempt in range(MAX_RETRIES + 1):
+        req = urllib.request.Request(url, data=payload, method="POST", headers=req_headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                data = json.loads(response.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode("utf-8", "replace")[:300]
+            if error.code in RETRY_STATUSES and attempt < MAX_RETRIES:
+                time.sleep(2 * (attempt + 1))
+                continue
+            raise RuntimeError("HTTP %d: %s" % (error.code, detail)) from None
+        except TimeoutError:
+            if attempt < MAX_RETRIES:
+                time.sleep(2 * (attempt + 1))
+                continue
+            raise
+    if SHOW_RAW:
+        print(json.dumps(data, ensure_ascii=False, indent=2)[:3000])
+    return data
+
+
+def call_gemini(system: str, user: str) -> dict:
+    """Gọi Gemini generateContent REST API, trả text và token thực từ usageMetadata."""
+    if not MODEL_NAME:
+        raise RuntimeError("Thiếu MODEL_NAME trong .env (vd: gemini-3.6-flash hoặc gemini-3.8-flash).")
+    if not API_KEY:
+        raise RuntimeError("Thiếu API_KEY trong .env.")
+    model_id = MODEL_NAME.removeprefix("models/")
+    url = GEMINI_URL % urllib.parse.quote(model_id, safe="")
+    body = {"contents": [{"role": "user", "parts": [{"text": user}]}]}
+    if system:
+        body["systemInstruction"] = {"parts": [{"text": system}]}
+    if model_id.startswith("gemini-3") and "flash" in model_id:
+        body["generationConfig"] = {"thinkingConfig": {"thinkingLevel": "minimal"}}
+    data = post_json(url, {"x-goog-api-key": API_KEY}, body)
+    candidates = data.get("candidates") or []
+    parts = (candidates[0].get("content") or {}).get("parts") or [] if candidates else []
+    text = "".join(
+        part.get("text", "")
+        for part in parts
+        if isinstance(part, dict) and not part.get("thought")
+    )
+    usage = data.get("usageMetadata") or {}
+    tokens_in = int(usage.get("promptTokenCount") or 0)
+    tokens_out = int(usage.get("candidatesTokenCount") or 0) + int(usage.get("thoughtsTokenCount") or 0)
+    return {"text": text, "tokens_in": tokens_in, "tokens_out": tokens_out}
+
+
 @model_call
 def call_model(system: str, user: str) -> dict:
     if MODEL_PROVIDER == "fake":
         last = (user.strip().splitlines() or [""])[-1]
         return {"text": "[câu trả lời giả — chưa nối model] " + last[:60], "model": "fake", "tokens_in": 0, "tokens_out": 0}
-
-    # NHÓM VIẾT: gọi model thật ở đây (theo MODEL_PROVIDER, MODEL_NAME, API_KEY) rồi trả đúng 4 khoá.
-    # Ví dụ chép được cho từng nhà cung cấp: docs/connect-model.md mục 2.
+    if MODEL_PROVIDER == "gemini":
+        result = call_gemini(system, user)
+        return {
+            "text": result["text"],
+            "model": MODEL_NAME,
+            "tokens_in": int(result["tokens_in"]),
+            "tokens_out": int(result["tokens_out"]),
+        }
     raise NotImplementedError(
         "chưa viết phần gọi model thật cho MODEL_PROVIDER=%s trong codebase/ai.py — xem docs/connect-model.md"
         % MODEL_PROVIDER)
