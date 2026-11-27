@@ -9,7 +9,7 @@
 | Lượt | Run ID | Đạt / tổng | % | thuong | kho | tu_choi | So với chuẩn "đạt" |
 |---|---|---|---|---|---|---|---|
 | 1 | `run-1@20261127-192316` | 22/24 | 91,7% | 10/10 (100%) | 8/10 (80,0%) | 4/4 (100%) | chưa đạt (`kho` cần 100%) |
-| 2 | | __/__ | | __/__ | __/__ | __/__ | đạt / chưa |
+| 2 | `run-2@20261128-013247` | 24/24 | 100% | 10/10 (100%) | 10/10 (100%) | 4/4 (100%) | đạt |
 
 Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`. Trace: `traces/run-1.jsonl`, `traces/run-2.jsonl`.
 
@@ -31,12 +31,12 @@ Kết quả từng câu: `eval/run-1.csv`, `eval/run-2.csv`. Trace: `traces/run-
 
 ## 3. Một lần cải tiến
 
-- Nhắm vào nhóm lỗi: __ — vì sao là nhóm **đau nhất với người dùng**: __
-- Đã sửa gì (có thể vài thay đổi cùng nhắm nhóm lỗi đó): __
-- Kết quả: nhóm lỗi đó __/__ → __/__ · tổng __% → __%
-- Câu nào **tệ đi** sau khi sửa: __
+- Nhắm vào nhóm lỗi: **thông báo dị nguyên ngoài dữ liệu còn chung chung (B08, B20)** — vì sao là nhóm **đau nhất với người dùng**: người đặt hộ chỉ thấy "Menu mẫu thiếu món phù hợp" thì không biết menu chưa có dữ liệu dị nguyên đó, dễ hiểu nhầm quán hết món hoặc tự đoán món an toàn cho người chay/dị ứng — đúng dạng hậu quả thật ở P2 (bún "chay" nước dùng nấu xương) và P3 (đậu phộng không ghi trong mô tả).
+- Đã sửa gì (có thể vài thay đổi cùng nhắm nhóm lỗi đó): `codebase/agent.py` nhận diện `avoid` chứa dị nguyên ngoài bộ dữ liệu (`peanut`, `soy`) rồi trả thông báo nêu rõ tên dị nguyên chưa có dữ liệu, bộ dữ liệu hiện có, không xác nhận món nào an toàn, kèm hướng dẫn bổ sung dữ liệu/đổi quán (commit `606dad1`); kèm thêm nhánh `MODEL_PROVIDER=openai` trong `codebase/ai.py` để chạy lượt 2 qua gateway trung gian cùng model `gemini-3.6-flash` (commit `38ba7cc`). Lưu ý cấu hình khác lượt 1: qua gateway định dạng OpenAI nên không đặt được `thinkingLevel=minimal`.
+- Kết quả: nhóm lỗi đó 0/2 → 2/2 đạt (kho 8/10 → 10/10) · tổng 91,7% → 100% (`run-2@20261128-013247`, cùng bộ 24 câu, cùng cách chấm; kiểm code: 0 vi phạm ràng buộc / tổng tiền ở 10 câu có giỏ)
+- Câu nào **tệ đi** sau khi sửa: không có câu nào tệ đi — 22 câu còn lại đạt hết. Riêng `B16` tầng model lại lỗi theo kiểu khác (trả JSON có khoá lỗi `"items\n"` và đề xuất 300.000 đ vượt ngân sách 270.000 đ) nhưng guardrail fallback vẫn chặn kịp như thiết kế; `B19` lần này model tự chọn hợp lệ (240.000 đ).
 
 ## 4. Còn lại
 
-- Lỗi chưa sửa + nguy hiểm thế nào: __
-- Nếu có thêm 1 tuần: __
+- Lỗi chưa sửa + nguy hiểm thế nào: tầng model vẫn có thể trả đề xuất sai (lượt 1: vượt ngân sách ở `B16`, `B19`; lượt 2: JSON khoá lỗi + vượt ngân sách ở `B16`) — output cuối an toàn là nhờ guardrail code (kiểm ràng buộc + tổng gồm phí giao + fallback giỏ rẻ nhất), không phải nhờ model; nếu tháo guardrail thì giỏ có thể vượt ngân sách hoặc lỗi format.
+- Nếu có thêm 1 tuần: (1) nhận tiếng Việt tự nhiên thay vì chỉ JSON (B12, B22, B23 đang phải hỏi lại định dạng); (2) bổ sung dữ liệu dị nguyên hành/tỏi/hải sản vào menu để kiểm B08/B20 thật sự thay vì từ chối có kiểm; (3) chạy thêm một lượt với key Google gốc để đặt lại `thinkingLevel=minimal`, khớp đúng cấu hình lượt 1.

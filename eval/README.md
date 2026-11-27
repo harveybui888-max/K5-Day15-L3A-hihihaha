@@ -36,10 +36,12 @@ Menu quán giả "Quán Mẫu D2" (`data/menu-demo.json`): 4 món có đủ trư
 | Lượt | Run ID | Model | Cấu hình (prompt / công cụ / thay đổi) | Đạt / tổng | % | Đạt chuẩn? |
 |---|---|---|---|---|---|---|
 | 1 | `run-1@20261127-192316` | `gemini-3.6-flash` | Workflow cố định (`eligible` + kiểm tổng gồm phí giao + fallback giỏ rẻ nhất; `thinkingLevel=minimal`, 0 lỗi kỹ thuật) | 22/24 | 91,7% | Chưa đạt (`kho` 8/10) |
-| 2 | | | | __/__ | | |
+| 2 | `run-2@20261128-013247` | `gemini-3.6-flash` | Cùng workflow lượt 1 + sửa thông báo dị nguyên ngoài dữ liệu trong `agent.py` (commit `606dad1`); chạy qua gateway trung gian định dạng OpenAI nên không đặt được `thinkingLevel=minimal`; 0 lỗi kỹ thuật | 24/24 | 100% | Đạt |
 
 Lượt chạy lại vì lỗi kỹ thuật, lượt sau CP4: ghi thêm dòng, không sửa dòng cũ.
 
 ## 6. Lỗi chính
 
 Lượt 1 (`run-1@20261127-192316`): nhóm lỗi trượt là **thông báo dị nguyên ngoài phạm vi dữ liệu còn chung chung** (2 câu `B08`, `B20` — in "thiếu món phù hợp" thay vì nêu rõ chưa có dữ liệu `shellfish` / `garlic`, `onion`). Ngoài ra, trace ghi nhận 2/10 câu `thuong` (`B16`, `B19`) đề xuất gốc của model vượt ngân sách (quên phí giao / vượt 2.000 đ) nhưng code fallback chặn kịp (0% vi phạm ở output cuối). Cả hai điểm là mục tiêu cải tiến cho lượt 2.
+
+Lượt 2 (`run-2@20261128-013247`): đã sửa nhóm lỗi thông báo (commit `606dad1`) → 24/24 (100%), đạt chuẩn. Kiểm code toàn bộ 10 câu có giỏ: 0 vi phạm ràng buộc chay/dị ứng, 0 sai tổng gồm phí giao, 0 vượt ngân sách. Tầng model vẫn còn yếu: `B16` đề xuất JSON khoá lỗi + vượt ngân sách, được fallback chặn kịp; `B19` lần này hợp lệ. Cấu hình khác lượt 1: chạy qua gateway trung gian định dạng OpenAI, không đặt được `thinkingLevel=minimal` — đã ghi rõ trong `eval/report.md` §3.
