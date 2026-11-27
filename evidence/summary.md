@@ -9,13 +9,13 @@
 |---|---|---|
 | Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☑ (Đạt: N=300, 15/300 gặp pain cốt lõi, 6 ví dụ có ID + 8 bài viết công khai có link) | `evidence/data-mining.md` |
 | Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☑ 3/3 người (P1, P2, P3) — hỏi xong 27/11/2026, ghi trong `P1.md`–`P3.md` | `evidence/interviews/P1.md`… |
-| Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | ☐ *(đã có 10 câu ở `survey/questions.md`; đang gửi form)* | `evidence/survey/` |
+| Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | ☑ (Đạt: n=21 phiếu, trong đó 16/21 đúng người dùng qua câu lọc; số chạy lại được bằng `python evidence/survey/count_survey.py`) | `evidence/survey/` |
 
 ## 2. Số chính
 
 - **Đào data:** Mẫu số $N = 300$ review đã gán nhãn trọn vẹn (mỗi ứng dụng 100 review mới nhất trên Google Play của Grab, Shopee, ShopeeFood). Có **15/300 (5.0%)** review phản ánh ít nhất 1 pain cốt lõi của bài toán (sai món/tự ý đổi món, ép nhận hàng, hoặc tranh chấp phụ phí/phí ship tăng cao làm đội ngân sách). Riêng trên ứng dụng chuyên giao đồ ăn ShopeeFood (Now), tỷ lệ gặp pain cốt lõi là **6/100 (6.0%)**.
 - **Phỏng vấn:** 3/3 người gặp *(n nhỏ không ghi %)* · số lần / tháng: P1 ~6, P2 4, P3 ~8 · mỗi lần mất 15–25 phút
-- **Khảo sát:** n = __ · __/__ (__%) …
+- **Khảo sát:** n = 21 phiếu (Google Form, gửi nhóm lớp L3A + lớp khác, 27/11/2026) · 16/21 (76,2%) đúng người dùng (từng đặt hộ nhóm ≥4 người trong 6 tháng qua) · trong 16 người đó: 13/16 (81,2%) từng gặp ≥1 sự cố khi đặt hộ; 8/16 (50,0%) từng gặp đúng loại sự cố của giả thuyết (sai món / chay-dị ứng nhận món không ăn được / vượt ngân sách vì quên phí ship); ước lượng cho "trong 2 tháng qua" (qua mốc lần đặt gần nhất, vì câu 7 hỏi "từng gặp"): 4/16 (25,0%). Cách chọn món phổ biến nhất: để mỗi người tự chọn rồi gom đơn (12/16) · nhóm có người chay/dị ứng: 7/16 (43,8%) · thời gian xử lý sự cố (có số): trung vị 5 phút.
 
 Phỏng vấn nhiều vai thì đếm theo từng vai, không cộng chung.
 
@@ -39,15 +39,30 @@ Phỏng vấn nhiều vai thì đếm theo từng vai, không cộng chung.
 10. "Đổi quán mới là mình phải ngồi đọc từng dòng mô tả, nhắn hỏi quán, mệt hơn đặt cả bữa." — P2
 11. "Mô tả ghi bún trộn thịt nướng thôi, về có rắc đậu phộng, may là nó nhìn thấy chứ không là tối đó đi viện." — P3
 12. "Mình mất thời gian nhất là canh mã, chứ chọn món thì mỗi đứa tự chọn rồi." — P3
+13. "mỗi người 1 lựa chọn khác nhau có thể bỏ xót yêu cầu của 1 vài người" — phiếu khảo sát 1
+14. "gom đơn nhiều người dễ nhầm" — phiếu khảo sát 12
+15. "quên không bảo không hành" (xử lý: "5p gắp hành ra") — phiếu khảo sát 10
+16. "Thiếu thông tin phí ship" — phiếu khảo sát 11
+17. "lâu vì phải đợi từng người chọn món" — phiếu khảo sát 21
 
 ## 4. Các nguồn có khớp nhau không
 
-- **Đào data công khai:** Cho thấy rõ các vấn đề về **đội chi phí/phí ship/voucher ảo** (12/300 review = 4.0%) và **quán giao sai món/ép nhận khi hết món** (4/300 review = 1.3%). Tuy nhiên, dữ liệu review Google Play Store hoàn toàn **không ghi nhận trường hợp vi phạm dị ứng/ăn chay (0/300)** do người dùng chỉ phản ánh lỗi vận hành của app/tài xế lên chợ ứng dụng chứ không phản ánh việc trao đổi nội bộ giữa các thành viên trong nhóm ăn.
-- **Người dùng (Phỏng vấn & Khảo sát):** Sẽ là nguồn dữ liệu quyết định để kiểm tra khâu vi phạm dị ứng/chay trong nhóm chat khi người đặt hộ tự dò menu và tự nhớ ràng buộc của từng bạn.
+- **Đào data nói:** ở tầng app/quán, pain có thật là **vướng phí ship / phụ phí / đội giá thanh toán (12/300 review, 4,0%)** và **giao sai món / ép nhận (4/300, 1,3%)**; **0/300** review nhắc chay/dị ứng — đúng như dự đoán ở `data-mining.md` mục 5: chuyện ràng buộc ăn uống là hành vi nội bộ nhóm, người dùng không lên chợ ứng dụng kể.
+- **Khảo sát nói (n=21, 16 đúng người dùng):** 76,2% từng đặt hộ nhóm ≥4 người; 81,2% từng gặp ≥1 sự cố. Sự cố nhiều nhất là **vượt ngân sách vì quên phí ship (4/16)**, rồi sai món (3/16), phải hủy/sửa đơn (3/16), thiếu món (3/16), chay/dị ứng nhận món không ăn được (2/16), sót ghi chú riêng như "không hành" (1/16). Câu "khó chịu nhất": **gom lựa chọn/yêu cầu của từng người là chủ đề số một (9/16 = 56,2%)** — vượt xa các chủ đề sai/thiếu món (18,8%).
+- **Phỏng vấn nói (3/3):** cả 3 người đều kể được sự cố thật có hậu quả: P1 sai món chay (nước mắm thường) + báo giá thiếu phí ship → tự đền 35k; P2 bún "chay" nước dùng nấu xương → chị đồng nghiệp bỏ bữa chung 2–3 tuần; P3 bún trộn rắc đậu phộng không ghi trong mô tả + phí ship nhảy 0→22k lúc thanh toán.
+- **Khớp:** cả 3 nguồn cùng thấy pain **phí ship/vượt ngân sách** (data: 12/300 · khảo sát: 4/16 · P1, P3) và pain **sai món/ghi chú bị bỏ** (data: 4/300 · khảo sát: 3/16 + 1 sót hành · P1, P2, P3). Pain **chay/dị ứng** chỉ hiển thị ở khảo sát + phỏng vấn (khảo sát: 7/16 nhóm có chay/dị ứng, 2/16 từng gặp sự cố này; phỏng vấn: P2, P3 có hậu quả thật) — review app bằng 0, đúng dự đoán.
+- **Lệch:** nhóm nghĩ pain lớn nhất nằm ở khâu **kiểm giỏ**, nhưng cả khảo sát lẫn phỏng vấn đều chỉ pain lớn nhất là **gom lựa chọn của từng người** (khảo sát 56,2% · P1: "chờ mấy đứa seen không rep" · P3: "canh mã") — khớp giải thích khác (a) trong `hypothesis.md`. Pain kiểm chay/dị ứng chỉ nổ ra khi **nhóm có người chay/dị ứng** và **đổi quán mới** (P2 — giải thích khác (b)); với quán quen thì không xuất hiện.
 
 ## 5. Kết luận
 
-Giả thuyết ở `evidence/hypothesis.md`: **Cần bổ sung và kiểm chứng bằng khảo sát** — Dữ liệu đào công khai xác nhận pain point về **phí ship / đội giá ngoài dự kiến** và **rủi ro giao sai món/sửa đơn**, nhưng khâu ràng buộc ăn kiêng/dị ứng của từng cá nhân là hành vi vi mô trong nhóm chat cần được chứng minh bằng khảo sát $\ge 20$ bạn trong lớp.
+Giả thuyết ở `evidence/hypothesis.md`: **đúng một phần — đúng hướng, nhưng phải thu hẹp lại.**
+
+- **Điều kiện 1 ĐẠT:** 16/21 người khảo sát (76,2%) từng đặt hộ nhóm ≥4 người trong 6 tháng qua — vượt ngưỡng ≥10/20.
+- **Điều kiện 2 ĐẠT nửa vời:** 8/16 (50,0%) từng gặp đúng loại sự cố của giả thuyết (sai món / chay-dị ứng / vượt ngân sách phí ship) — đúng ngưỡng ≥50% nếu tính "từng gặp". Nhưng nếu tính chặt "trong 2 tháng qua" như giả thuyết viết thì chỉ ước được 4/16 (25,0%), vì câu 7 khảo sát hỏi "từng gặp" (mọi lúc) chứ không hỏi mốc sự cố; 4 phiếu còn lại có lần đặt gần nhất là "trên 2–6 tháng" hoặc "không nhớ". Phỏng vấn bù được phần này: P1 (24/11 — 3 ngày trước) và P2 (đầu tháng 10) đều gặp sự cố trong 2 tháng qua.
+- **Pain có thật và phổ biến:** 81,2% (13/16) người khảo sát từng gặp ≥1 sự cố; 3/3 người phỏng vấn đều có sự cố thật với hậu quả (người ăn bỏ phần, bỏ bữa chung 2–3 tuần, phải gấp thêm tiền).
+- **Điều phải đổi trong giả thuyết:** pain lớn nhất, theo cả khảo sát lẫn phỏng vấn, là khâu **gom lựa chọn và yêu cầu của từng người** (56,2% câu "khó chịu nhất"), không phải khâu kiểm giỏ như nhóm nghĩ ban đầu — đây là giải thích khác (a). Pain **kiểm món theo ràng buộc chay/dị ứng** có thật nhưng chỉ bùng khi **nhóm có người chay/dị ứng** (7/16 khảo sát) và **đổi quán mới** (giải thích khác (b), P2) — và menu thường không đủ thông tin để kiểm (P2: phải nhắn hỏi quán). Pain **phí ship/vượt ngân sách** là sự cố đơn lẻ phổ biến nhất ở cả 3 nguồn.
+
+**Điều vẫn chưa biết:** tần suất đặt/tháng của người khảo sát (câu 2 chỉ hỏi "đã từng chưa"); thời gian mỗi lần đặt hộ (khảo sát không hỏi, chỉ có phỏng vấn: 15–25 phút); mốc thời gian chính xác của từng sự cố (cần khảo sát lại câu 7 theo "trong 2 tháng qua" nếu muốn kiểm chặt điều kiện 2).
 
 ## Lịch hẹn (dùng cho CP2 — chỉ ghi vai và giờ, không tên)
 
