@@ -96,6 +96,20 @@ def answer(text: str) -> dict:
         for person in request["people"]
     ]
     if any(not candidates for candidates in options):
+        no_data = sorted({
+            name.strip().casefold()
+            for person in request["people"]
+            for name in person.get("avoid", [])
+            if name.strip().casefold() not in SUPPORTED_ALLERGENS
+        })
+        if no_data:
+            listed = ", ".join(no_data)
+            known = ", ".join(sorted(SUPPORTED_ALLERGENS))
+            note("dừng: dị nguyên ngoài dữ liệu")
+            return {"output": (
+                "Chưa kiểm được ràng buộc tránh %s: menu mẫu chỉ có dữ liệu dị nguyên %s "
+                "nên không thể xác nhận món nào an toàn với người tránh %s. "
+                "Hãy bổ sung dữ liệu món từ quán hoặc đổi quán." % (listed, known, listed))}
         note("dừng: thiếu món phù hợp")
         return {"output": "Menu mẫu thiếu món phù hợp cho ít nhất một người. Hãy đổi quán hoặc bổ sung dữ liệu món."}
 
