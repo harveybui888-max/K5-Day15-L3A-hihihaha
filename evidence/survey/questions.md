@@ -1,7 +1,7 @@
 # Khảo sát — bộ câu hỏi đã gửi
 
 > Ngưỡng: **≥20 người ngoài nhóm, đúng người dùng** (người từng đặt hộ đồ ăn cho nhóm ≥4 người). Hỏi hành vi đã xảy ra, không hỏi "có thích không".
-> Kênh gửi: form Google Form gửi nhóm lớp L3A + nhóm lớp khác, tối Thứ Sáu 27/11/2026 · phiếu đầu 17:18 · phiếu cuối 17:49 (GMT+7, mốc theo `results.csv`).
+> Kênh gửi: form Google Form gửi nhóm lớp L3A + nhóm lớp khác, tối Thứ Sáu 27/11/2026 · phiếu đầu 17:18 · phiếu cuối 17:56 (GMT+7; bản xuất 18:40, n=25 — đủ ngưỡng ≥20 người đúng người dùng).
 > Log từng câu trả lời (form không thu tên, email, SĐT — bản xuất không có cột nhận diện người trả lời) → `results.csv` cạnh file này.
 > Số chính chạy lại được bằng lệnh: `python evidence/survey/count_survey.py`
 

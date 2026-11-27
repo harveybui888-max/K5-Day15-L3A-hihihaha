@@ -44,12 +44,15 @@ RECENCY = {
 }
 
 # Câu 9: gán chủ đề cho câu trả lời tự do bằng từ khoá (chạy lại được).
+# Từ khoá gồm cả dạng viết không dấu thường gặp trong phiếu (vd "sai ten mon").
 THEME_KEYWORDS = [
     ("gom lựa chọn / yêu cầu từng người (mất thời gian, dễ bỏ sót)",
      ["gom", "từng người", "từng món", "bỏ xót", "bỏ sót", "mỗi người 1",
-      "đợi từng người", "quên yêu cầu", "lựa chọn khác nhau"]),
+      "đợi từng người", "quên yêu cầu", "lựa chọn khác nhau",
+      "nhieu nguoi", "miss thong tin"]),
     ("vi phạm yêu cầu riêng / ghi chú (vd: sót hành)", ["gắp hành", "không bảo không"]),
-    ("sai món / thiếu món", ["sai món", "thiếu món"]),
+    ("sai/thiếu/thừa món (không đúng so với đặt)",
+     ["sai món", "thiếu món", "sai ten", "khong dung", "thua mon"]),
     ("phí ship / thiếu thông tin giá", ["phí ship", "phí giao", "ngân sách", "giá"]),
     ("đổi ý / phải hủy đặt lại", ["đổi ý", "hủy đặt lại"]),
     ("không thấy gì khó chịu", ["bình thường"]),
