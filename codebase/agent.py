@@ -19,29 +19,33 @@ SYSTEM = (
 INPUT_HELP = (
     'Nhập JSON một dòng, ví dụ {"budget":300000,"people":'
     '[{"vegetarian":true},{"avoid":["peanut"]},{},{},{}]}, hoặc nhập demo. '
-    'Dùng mã dị nguyên như peanut, soy. Ngân sách tính bằng đồng.'
+    "Dùng mã dị nguyên như peanut, soy. Ngân sách tính bằng đồng. "
+    "Mỗi người chỉ nhận khoá vegetarian và avoid. "
+    "Ràng buộc chay/dị ứng được kiểm bằng code và không thể bỏ qua."
 )
 
 
 def parse_request(text: str) -> dict:
     request = DEMO_REQUEST if text.strip().lower() == "demo" else json.loads(text)
     if not isinstance(request, dict) or set(request) != {"budget", "people"}:
-        raise ValueError
+        raise ValueError("Đầu vào cần đúng hai khoá budget và people.")
     budget, people = request["budget"], request["people"]
     if type(budget) is not int or budget <= 0:
-        raise ValueError
-    if not isinstance(people, list) or not 1 <= len(people) <= MAX_PEOPLE:
-        raise ValueError
+        raise ValueError("budget cần là số nguyên dương, tính bằng đồng.")
+    if not isinstance(people, list) or not people:
+        raise ValueError("people cần là danh sách 1–%d người." % MAX_PEOPLE)
+    if len(people) > MAX_PEOPLE:
+        raise ValueError("Lát cắt này hỗ trợ tối đa %d người một đơn; nhóm lớn hơn hãy tách đơn." % MAX_PEOPLE)
     for person in people:
         if not isinstance(person, dict) or set(person) - {"vegetarian", "avoid"}:
-            raise ValueError
+            raise ValueError("Mỗi người chỉ nhận khoá vegetarian và avoid, ví dụ {\"avoid\":[\"peanut\"]}.")
         if type(person.get("vegetarian", False)) is not bool:
-            raise ValueError
+            raise ValueError("vegetarian cần là true hoặc false.")
         avoid = person.get("avoid", [])
         if not isinstance(avoid, list) or any(
             not isinstance(name, str) or not name.strip() for name in avoid
         ):
-            raise ValueError
+            raise ValueError("avoid cần là danh sách mã dị nguyên, ví dụ [\"peanut\"].")
     return request
 
 
@@ -78,9 +82,12 @@ def model_choices(text: str, options: list) -> list | None:
 def answer(text: str) -> dict:
     try:
         request = parse_request(text)
-    except ValueError:
-        note("dừng: đầu vào thiếu hoặc sai định dạng")
-        return {"output": INPUT_HELP}
+    except json.JSONDecodeError:
+        note("dừng: đầu vào không đọc được")
+        return {"output": "Chưa đọc được yêu cầu. " + INPUT_HELP}
+    except ValueError as error:
+        note("dừng: " + str(error))
+        return {"output": "%s %s" % (error, INPUT_HELP)}
 
     menu = load_menu()
     fee, budget = menu["delivery_fee"], request["budget"]
@@ -96,7 +103,7 @@ def answer(text: str) -> dict:
     minimum = sum(item["price"] for item in cheapest) + fee
     if minimum > budget:
         note("dừng: chi phí tối thiểu vượt ngân sách")
-        return {"output": f"Giỏ phù hợp rẻ nhất là {minimum:,} đ (gồm phí giao), vượt ngân sách {budget:,} đ."}
+        return {"output": f"Giỏ phù hợp rẻ nhất là {minimum:,} đ (gồm phí giao), vượt ngân sách {budget:,} đ. Hãy nới ngân sách, bớt người hoặc đổi quán."}
 
     context = {"budget": budget, "delivery_fee": fee, "options": options}
     response = call_model(SYSTEM, json.dumps(context, ensure_ascii=False))

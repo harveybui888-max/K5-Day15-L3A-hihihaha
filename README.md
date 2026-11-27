@@ -79,12 +79,13 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 | Thành phần | Thật / Giả | Ghi chú |
 |---|---|---|
-| Lời gọi AI ở quyết định trung tâm | **Thật** (bắt buộc từ CP3) | Model: ____ |
-|  |  |  |
+| Lời gọi AI ở quyết định trung tâm | **Giả ở CP2** → Thật (bắt buộc từ CP3) | Model: chưa chọn — nối theo docs/connect-model.md tối 27/11 |
+| Menu quán (data/menu-demo.json) | Giả (nhóm dựng) | "Quán Mẫu D2", 4 món, 2 dị nguyên peanut/soy — xem data/DATA_CARD.md |
+| Lọc ràng buộc chay/dị ứng, tổng tiền gồm phí giao | **Thật** (kiểm bằng code) | codebase/agent.py — không để model tự kiểm bằng lời |
 
 ## Dùng AI vào việc gì
 
-2–3 dòng (bắt buộc): nhóm dùng công cụ AI nào để làm gì, người kiểm lại phần nào. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
+Nhóm dùng coding agent (ZCode) để triển khai luồng `codebase/`, soạn câu thử, metric và các mục hồ sơ (`spec.md` §3–§7, `eval/README.md`, `data/DATA_CARD.md`); dùng AI chat khi cần diễn đạt lại tiếng Việt cho gọn. Mỗi thay đổi do thành viên người thật đọc lại, đội trưởng duyệt trước khi commit; bằng chứng pain (khảo sát, phỏng vấn, review) do nhóm tự thu, không dùng AI bịa. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
 
 ____
 

@@ -6,13 +6,13 @@ README của nhóm có mục "Dùng AI vào việc gì" (2–3 dòng, bắt bu�
 
 | Việc | Công cụ AI | AI làm gì | Người kiểm/sửa gì | Ai phụ trách |
 |---|---|---|---|---|
-| Code bản chạy thử | | | | |
-| Prompt / thiết kế lời gọi mô hình | | | | |
-| Đào data (viết script đếm, gợi ý nhãn) | | | Kiểm tay __ dòng, khớp __ | |
-| Rà câu hỏi phỏng vấn / khảo sát | | Chỉ rà câu dẫn dắt | | |
-| Viết câu thử (benchmark) | | | Mỗi câu thử có `source`; câu thử AI viết được ghi rõ | |
-| Sinh data `synthetic` (nếu có) | | | Seed __ · kiểm tay __ dòng | |
-| Chấm cột `pass` bằng LLM (nếu có) | | | Kiểm tra thủ công __ câu thử, khớp __/__ | |
-| Slide, văn bản | | | | |
+| Code bản chạy thử | ZCode (coding agent) | Viết luồng `answer()`, `parse_request`, `eligible`, thông báo lỗi — trên nền bản nháp của Bùi Quang Huy | Bùi Quang Huy + Hoàng Bảo Nguyên đọc từng hàm, chạy `run.py` thử tay trước khi commit | Bùi Quang Huy |
+| Prompt / thiết kế lời gọi mô hình | ZCode | Soạn SYSTEM prompt chọn món theo JSON | Bùi Quang Huy chạy thử với model giả, kiểm mã món trả về | Bùi Quang Huy |
+| Đào data (viết script đếm, gợi ý nhãn) | chưa dùng | — | — | Hoàng Minh Huy |
+| Rà câu hỏi phỏng vấn / khảo sát | chưa dùng | — | nhóm tự rà theo Mom Test | Hoàng Minh Huy |
+| Viết câu thử (benchmark) | ZCode | Soạn 15 câu thử theo lưới input; câu sinh từ menu đánh `sinh_seed`, câu tình huống đánh `tu_viet` | Hoàng Bảo Nguyên chạy `run.py eval --fake` và `run.py eval` đối chiếu output từng câu; câu từ AI không đánh `nguoi_dung` / `data_that` | Hoàng Bảo Nguyên |
+| Sinh data `synthetic` (nếu có) | chưa dùng (dựng tay) | menu-demo.json dựng tay | 2 thành viên kiểm lại trường và giá từng món | Lê Quang Vinh |
+| Chấm cột `pass` bằng LLM (nếu có) | không dùng | chấm bằng code + người | — | — |
+| Slide, văn bản | ZCode soạn khung mục hồ sơ | điền spec §3–§7, DATA_CARD, eval/README | cả nhóm đọc lại, đội trưởng duyệt | Hoàng Bảo Nguyên |
 
 **Không dùng AI để:** tạo người được phỏng vấn, trích dẫn, câu trả lời khảo sát; sửa kết quả các lượt đã chạy (`eval/run-*.csv`, `cost/simulate-*.csv`, `traces/`).

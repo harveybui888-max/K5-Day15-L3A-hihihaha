@@ -40,6 +40,6 @@ Khung chỉ dùng thư viện chuẩn của Python. Thêm thư viện thì ghi v
 
 ## Quy ước của nhóm
 
-- Ngôn ngữ trả lời người dùng: __
-- Phong cách code / đặt tên: __
-- Ai duyệt thay đổi do agent tạo trước khi commit: __
+- Ngôn ngữ trả lời người dùng: tiếng Việt
+- Phong cách code / đặt tên: hàm ngắn, chỉ dùng thư viện chuẩn Python, tên hàm tiếng Anh snake_case
+- Ai duyệt thay đổi do agent tạo trước khi commit: Hoàng Bảo Nguyên (đội trưởng)

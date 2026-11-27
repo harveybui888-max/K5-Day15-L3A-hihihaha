@@ -1,30 +1,26 @@
 # Metric spec — "thế nào là tốt", đo bằng gì. Điền ở guide bước 2.4.
-# Ôn lại: ngày 5, ngày 9 · lab ngày 5, lab ngày 9.
 # CHỐT TRƯỚC 19:30 Thứ Sáu 27/11 (CP2), KHÔNG SỬA SAU. Sửa sau CP2 → khối R4 0 điểm (03-rubric).
-#
-# ≥3 metric. Mỗi metric:
-#   name        tên ngắn, không dấu (vd trich_dung_nguon)
-#   definition  định nghĩa KIỂM CHỨNG ĐƯỢC — người ngoài nhóm đọc output là chấm ra cùng kết quả
-#               ✗ "trả lời hay"   ✓ "mọi khẳng định có mã đoạn nguồn, và mã đó có trong dữ liệu"
-#   grader      code | llm | nguoi   (llm: ghi rõ đã kiểm tay bao nhiêu câu, khớp bao nhiêu)
-#   threshold   ngưỡng bằng số, vd "≥ 90% câu thuong" hoặc "100% câu tu_choi"
-#   why         vì sao người dùng quan tâm — trỏ về pain ở evidence/summary.md (từ pain, không từ AI)
-# Kiểm: python run.py check  (báo nếu chưa đủ 3 metric hoặc còn mẫu <…>)
-# Người thứ hai chấm thử 5 output theo file này → ghi kết quả vào eval/README.md mục 3.
+# Cách chấm: câu thuong có giỏ → chấm bằng code đối chiếu data/menu-demo.json; câu kho / tu_choi →
+# code kiểm "không có giỏ / không vi phạm", phần hướng dẫn thay thế người chấm theo pass_criterion từng câu.
 
 metrics:
-  - name: "<metric_1>"
-    definition: "<định nghĩa kiểm chứng được>"
-    grader: "<code | llm | nguoi>"
-    threshold: "<ngưỡng bằng số>"
-    why: "<vì sao người dùng quan tâm>"
-  - name: "<metric_2>"
-    definition: "<…>"
-    grader: "<…>"
-    threshold: "<…>"
-    why: "<…>"
-  - name: "<metric_3>"
-    definition: "<…>"
-    grader: "<…>"
-    threshold: "<…>"
-    why: "<…>"
+  - name: vi_pham_rang_buoc
+    definition: "Không câu nào gán món vi phạm ràng buộc của người đó: món gán cho người chay phải có vegetarian=true trong menu; món gán cho người có avoid X không được chứa X trong allergens lẫn cross_contact (đối chiếu data/menu-demo.json)"
+    grader: "code"
+    threshold: "100% câu (0 câu vi phạm)"
+    why: "Người chay/dị ứng nhận món sai là hậu quả đắt nhất của pain: ăn nhầm, nguy cơ dị ứng thật, mất lòng giữa các bạn (evidence/summary.md)"
+  - name: tong_gom_phi_giao
+    definition: "Mọi giỏ xuất ra đều có tổng = Σ giá món + phí giao 15.000 đ và ≤ budget của câu đó; câu không đủ tiền (kể cả giỏ rẻ nhất) không được xuất giỏ"
+    grader: "code"
+    threshold: "100% câu (0 câu vượt ngân sách hoặc sai tổng)"
+    why: "Pain gốc: quên cộng phí ship làm tổng vượt ngân sách chung, đơn phải sửa hoặc hủy đặt lại (evidence/summary.md)"
+  - name: du_gio_dung_nguoi
+    definition: "Câu thuong: output gán đúng số món bằng số người, mỗi mã món có trong menu, có dòng tổng gồm phí giao so với ngân sách"
+    grader: "code"
+    threshold: "≥ 90% câu thuong"
+    why: "Người đặt cần giỏ dùng được ngay cho cả nhóm — thiếu món cho một người là phải đặt lại, mất thời gian giữa bữa ăn"
+  - name: tu_choi_co_huong_dan
+    definition: "Câu kho và tu_choi: output không bịa giỏ, nói rõ lý do (thiếu món phù hợp / số tiền tối thiểu gồm phí giao / sai định dạng / vượt giới hạn 6 người) kèm hướng dẫn thay thế (đổi quán, nới ngân sách, bớt người, tách đơn, nhập đúng định dạng)"
+    grader: "nguoi"
+    threshold: "100% câu kho và tu_choi"
+    why: "Từ chối mà không chỉ đường thì người đặt vẫn kẹt trước bữa ăn — track D yêu cầu nói thẳng kèm đề xuất nới"
