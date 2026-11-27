@@ -121,8 +121,8 @@ flowchart TD
 - Kết quả: lượt 1 22/24 (91,7% — chưa đạt chuẩn vì kho 8/10) · lượt 2 24/24 (100% — đạt chuẩn) — run ID: `run-1@20261127-192316` / `run-2@20261128-013247` → chi tiết `eval/report.md`, hồ sơ `eval/README.md`
 
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
-- Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-__.csv` (__ phiên)
-- Chi phí / task thành công: __ (model __) · __ (model __)
+- Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-1.csv` (50 phiên, seed 42; tỉ lệ đạt lấy từ lượt 2)
+- Chi phí / task thành công: ≈ 16 ₫ (model gemini-3.6-flash) · ≈ 3 ₫ (model gpt-4o-mini — model đo token) · chi tiết `cost/cost-estimate.md`
 - Chi phí / tháng ở quy mô thật: thấp __ · cơ sở __ · cao __ → chi tiết `cost/cost-estimate.md`
 - So với impact / người / tháng (§2): đáng làm không, vì sao:
 
@@ -146,6 +146,7 @@ flowchart TD
 | 27/11 19:34 (sau CP2) | Nối model thật Gemini REST API (`gemini-3.6-flash`, `thinkingLevel=minimal`, retry tạm thời 429/503/timeout, đo token thật từ `usageMetadata`) trong `codebase/ai.py`; chạy lượt 1 (`eval/run-1.csv`, `traces/run-1.jsonl`, Run ID `run-1@20261127-192316`) và chấm `pass` (22/24 = 91,7%, trượt B08 & B20); cập nhật kết quả lượt 1 vào `spec.md` §4/§7, `eval/README.md`, `eval/report.md`, `README.md`, `docs/ai-usage.md` | Hoàn tất bước nối model thật và lượt đánh giá 1 cho CP3; giữ nguyên chuẩn "đạt" §7, `eval/metric_spec.yaml` và 24 câu `eval/benchmark.csv`. Lượt 1 phát hiện 2 lỗi thông báo dị nguyên ngoài dữ liệu (B08, B20) và 2 ca model gốc vượt ngân sách được code fallback cứu kịp (B16, B19) — làm đầu vào cải tiến cho lượt 2 |
 | 27/11 19:46 (sau CP2) | Bổ sung link Google Drive chứa video demo 30 giây gọi AI thật vào `README.md` mục 7 | Đủ hạng mục video 30 giây gọi AI thật cho CP3 |
 | 28/11 01:33 (trước CP4) | Sửa thông báo dị nguyên ngoài dữ liệu trong `codebase/agent.py` (commit `606dad1`), thêm nhánh `MODEL_PROVIDER=openai` đọc `OPENAI_BASE_URL` trong `codebase/ai.py` (commit `38ba7cc`); chạy lượt 2 cùng model `gemini-3.6-flash` qua gateway trung gian định dạng OpenAI (`eval/run-2.csv`, `traces/run-2.jsonl`, Run ID `run-2@20261128-013247`) và chấm `pass` (24/24 = 100%, đạt chuẩn); cập nhật `spec.md` §7, `eval/README.md`, `eval/report.md`, `docs/ai-usage.md` | Khắc phục đúng nhóm lỗi lượt 1 chỉ ra (B08, B20) — nhóm lỗi đau nhất với người dùng vì dễ khiến họ đoán món an toàn; giữ nguyên chuẩn "đạt" §7, `metric_spec.yaml`, 24 câu benchmark và kết quả lượt 1. Cấu hình khác lượt 1: không đặt được `thinkingLevel=minimal` qua gateway — đã ghi trong `eval/report.md` §3 |
+| 28/11 ~03:00 (trước CP4) | Điền `cost/personas.yaml` (3 persona từ P1–P3: 4/6/8 lần đặt tháng; 3 kịch bản 300/700/1.000 người tự ước tính; giá 3 mức model có link + ngày xem; tỉ giá 25.812 ₫/USD); chạy `python run.py simulate` 50 phiên qua gateway đo token trên `gpt-4o-mini` → `cost/simulate-1.csv` + `cost/simulate-1-summary.md` (4/50 phiên lỗi kỹ thuật gateway không tính vào trung bình); điền `cost/cost-estimate.md` + `spec.md` §8 — chi phí / task thành công ≈ 16 ₫ (gemini-3.6-flash) · ≈ 3 ₫ (gpt-4o-mini); dựng 8 trang slide (`slides/slides.html`) → xuất `demo-slides.pdf` ở thư mục gốc, đánh dấu xong `slides/outline.md` + phân công người nói | Đủ hạng mục 6 (mô phỏng chi phí) và 7 (slide) của CP4 — chi phí / task thành công thấp hơn nhiều so với impact (≈ 40 giờ/tháng; một sự cố của P1 ≈ 35.000 ₫) nên kết luận iterate; ghi rõ "đo token trên gpt-4o-mini, tính giá model gemini" theo khung |
 
 **Sau CP4 (đến 23:59 Thứ Bảy 28/11)** (sửa theo góp ý — không sửa chuẩn "đạt", câu thử, số bằng chứng, kết quả các lượt đã chạy)
 

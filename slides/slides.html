@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1a2233; }
+  .slide { width: 1280px; height: 720px; page-break-after: always; position: relative; padding: 44px 60px; background: #ffffff; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; }
+  .kicker { font-size: 16px; letter-spacing: 2.5px; text-transform: uppercase; color: #0b5cd5; font-weight: 700; margin-bottom: 8px; }
+  h1 { font-size: 42px; line-height: 1.15; margin-bottom: 24px; }
+  h2 { font-size: 23px; color: #0b5cd5; margin: 18px 0 8px; }
+  .big { font-size: 46px; font-weight: 800; color: #0b5cd5; line-height: 1.1; }
+  .num { font-size: 30px; font-weight: 800; color: #0b5cd5; }
+  .cards { display: flex; gap: 18px; }
+  .card { flex: 1; background: #f2f6fd; border-radius: 14px; padding: 22px 24px; }
+  .card .lbl { font-size: 16px; color: #5a6a85; margin-bottom: 6px; }
+  .card p { font-size: 18px; line-height: 1.5; }
+  ul { margin-left: 26px; font-size: 21px; line-height: 1.65; }
+  li { margin-bottom: 14px; }
+  .quote { font-style: italic; color: #33415c; background: #fff8e6; border-left: 4px solid #e8b93e; padding: 14px 18px; border-radius: 6px; font-size: 19px; margin: 12px 0; }
+  .src { position: absolute; bottom: 18px; left: 60px; right: 60px; font-size: 13px; color: #7c8aa2; border-top: 1px solid #e3e9f2; padding-top: 9px; }
+  table { border-collapse: collapse; width: 100%; font-size: 18px; }
+  th, td { border: 1px solid #d7e0ee; padding: 12px 15px; text-align: left; }
+  th { background: #eef3fb; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 13px; color: #8b97ac; }
+  .flow { display: flex; align-items: stretch; gap: 10px; margin-top: 12px; }
+  .step { flex: 1; background: #f2f6fd; border-radius: 12px; padding: 16px 14px; font-size: 16px; line-height: 1.45; }
+  .step b { color: #0b5cd5; }
+  .step.guard { background: #e8f7ee; }
+  .badge { display: inline-block; background: #0b5cd5; color: #fff; border-radius: 20px; padding: 4px 16px; font-size: 17px; font-weight: 700; }
+  .green { color: #0a8f4e; }
+  .red { color: #c23b3b; }
+  .slide.compact { padding: 34px 60px; }
+  .slide.compact h1 { font-size: 36px; margin-bottom: 14px; }
+  .slide.compact .card { padding: 13px 18px; border-radius: 12px; }
+  .slide.compact .big { font-size: 32px; }
+  .slide.compact .card .lbl { font-size: 13.5px; }
+  .slide.compact table { font-size: 16px; }
+  .slide.compact th, .slide.compact td { padding: 8px 12px; }
+  .slide.compact ul { font-size: 18px; line-height: 1.5; margin-top: 12px; }
+  .slide.compact li { margin-bottom: 7px; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ TRANG 1 — NGƯỜI DÙNG & PAIN -->
+<section class="slide">
+  <div class="kicker">01 · Người dùng &amp; pain</div>
+  <h1>Người đặt hộ nhóm 4–6 người: lập giỏ đúng ràng buộc, đúng tiền — mỗi bữa chung</h1>
+  <div class="cards">
+    <div class="card"><div class="lbl">Từng đặt hộ nhóm ≥4 người</div><div class="big">20/25</div><div class="lbl">người khảo sát (80,0%)</div></div>
+    <div class="card"><div class="lbl">Từng gặp ≥1 sự cố khi đặt hộ</div><div class="big">17/20</div><div class="lbl">trong số đúng người dùng (85,0%)</div></div>
+    <div class="card"><div class="lbl">Gặp đúng sự cố nhóm nhắm tới</div><div class="big">12/20</div><div class="lbl">sai món / chay–dị ứng / vượt tiền (60,0%)</div></div>
+    <div class="card"><div class="lbl">Vượt ngân sách vì quên phí ship</div><div class="big">8/20</div><div class="lbl">sự cố số 1 (40,0%)</div></div>
+  </div>
+  <div class="quote">"gom đơn nhiều người dễ nhầm" — phiếu khảo sát 12 · điều "khó chịu nhất" số 1: gom lựa chọn từng người 10/20 (50,0%)</div>
+  <div class="quote">"Tên món ghi 'cơm chay' mà kèm nước mắm thường… mình đâu có đứng trong bếp." — P1 (tự đền ~35k khi quên phí ship)</div>
+  <div class="foot"><span>Mỗi lần đặt hộ mất 15–25 phút (3/3 người phỏng vấn) · Review Google Play N=300: 15/300 (5,0%) pain cốt lõi, 0/300 nhắc chay/dị ứng — pain nằm trong nhóm chat</span></div>
+  <div class="src">Nguồn: evidence/summary.md (khảo sát n=25 · phỏng vấn P1–P3 · đào 300 review Google Play — chạy lại được bằng count_survey.py / count_reviews.py)</div>
+</section>
+
+<!-- ═══════════ TRANG 2 — VÌ SAO CHỌN BÀI NÀY -->
+<section class="slide">
+  <div class="kicker">02 · Vì sao chọn bài này — impact có số</div>
+  <h1>Đánh đúng lúc đặt, trước khi tiền đã chuyển</h1>
+  <div class="cards">
+    <div class="card"><div class="lbl">Impact/tháng của hướng chọn</div><div class="big">≈ 40 giờ</div><div class="lbl">20 người × 6 lần × 20 phút = 2.400 phút (trần trên)</div></div>
+    <div class="card"><div class="lbl">Sự cố đắt nhất tránh được</div><div class="big">12/20</div><div class="lbl">sai món / chay–dị ứng / vượt ngân sách</div></div>
+    <div class="card"><div class="lbl">Nhóm có người chay/dị ứng</div><div class="big">7/20</div><div class="lbl">rủi ro nhận món không ăn được (35,0%)</div></div>
+  </div>
+  <h2>Đã loại — và vì sao</h2>
+  <ul>
+    <li><b>Gom lựa chọn từng người</b> — pain lớn nhất (50,0%) nhưng cần nhiều người dùng cùng lúc trên nhóm chat, vượt lát cắt một người; P1 thử Google Sheet và bỏ vì "mọi người lười mở link".</li>
+    <li><b>Chia tiền sau ăn</b> — app chia bill đã giải sẵn; phần chưa ai làm là đúng ràng buộc <i>lúc đặt</i>.</li>
+    <li><b>Xử lý khiếu nại sau khi sai món</b> — xảy ra khi món đã giao, tiền đã chuyển; chặn ở khâu đặt thì lần sai không xảy ra.</li>
+  </ul>
+  <div class="src">Nguồn: spec.md §2 (impact) — từng thừa số có nguồn: 20 người (câu lọc khảo sát), 6 lần/tháng (trung vị P1–P3), 20 phút (trung vị 15–25 phút phỏng vấn)</div>
+</section>
+
+<!-- ═══════════ TRANG 3 — GIẢI PHÁP -->
+<section class="slide">
+  <div class="kicker">03 · Giải pháp — lát cắt một câu</div>
+  <h1>Nhập menu + ràng buộc 5 người → giỏ nháp đã kiểm bằng code</h1>
+  <div class="flow">
+    <div class="step"><b>1 · Người đặt</b><br>JSON: ngân sách 300k, người 1 chay, người 2 dị ứng đậu phộng…</div>
+    <div class="step guard"><b>2 · Code lọc (eligible)</b><br>Lọc món hợp cho từng người: chay, dị nguyên, tiếp xúc chéo — <b>trước khi</b> model thấy lựa chọn</div>
+    <div class="step guard"><b>3 · Code kiểm tiền</b><br>Giỏ rẻ nhất + phí giao; vượt ngân sách → nói số tối thiểu, không gọi model</div>
+    <div class="step"><b>4 · Model chọn món</b><br>gemini-3.6-flash chỉ được chọn mã món trong danh sách đã lọc</div>
+    <div class="step guard"><b>5 · Code kiểm lại đề xuất</b><br>Sai mã / sai ràng buộc / vượt tiền → rơi về giỏ rẻ nhất đã kiểm</div>
+    <div class="step"><b>6 · Giỏ nháp chờ duyệt</b><br>Món nào cho ai, giá, tổng gồm phí ship — người đặt tự bấm đặt</div>
+  </div>
+  <ul style="margin-top:22px">
+    <li><b>Vi phạm chay/dị ứng = 0%</b> là điều kiện cứng — ràng buộc kiểm bằng code, không tin lời model.</li>
+    <li>Dị nguyên ngoài dữ liệu (hành, tỏi, hải sản…) → <b>không đoán</b>: nói rõ chưa có dữ liệu, hướng dẫn bổ sung/đổi quán.</li>
+    <li>Không làm: bấm đặt thay người dùng · chia tiền · nhiều quán một đơn · nhóm &gt;6 người.</li>
+  </ul>
+  <div class="src">Nguồn: spec.md §4 (thiết kế, sơ đồ workflow) · codebase/agent.py (eligible, model_choices, fallback) · data/menu-demo.json (DATA_CARD: synthetic, dựng tay)</div>
+</section>
+
+<!-- ═══════════ TRANG 4 — DEMO LIVE -->
+<section class="slide compact">
+  <div class="kicker">04 · Demo live</div>
+  <h1>Hai câu thử thật: một thường — một khó</h1>
+  <div class="cards">
+    <div class="card"><div class="lbl">Hai câu thử live</div><div class="big">2 câu</div><div class="lbl">1 thường (B01) + 1 khó (B08) — lấy từ bộ 24 câu đã chấm</div></div>
+    <div class="card"><div class="lbl">Tổng giỏ B01 gồm phí giao</div><div class="big">249.000 đ</div><div class="lbl">trong ngân sách 300.000 đ · đúng ràng buộc từng người</div></div>
+    <div class="card"><div class="lbl">Vi phạm ràng buộc ở lượt 2</div><div class="big green">0</div><div class="lbl">câu — kiểm bằng code trên cả 10 câu có giỏ</div></div>
+  </div>
+  <table style="margin-top:20px">
+    <tr><th style="width:100px">Câu</th><th>Đầu vào</th><th>Kết quả trả ra</th></tr>
+    <tr><td><b>B01</b><br><i>thuong</i></td><td>{"budget":300000,"people":[{"vegetarian":true},{"avoid":["peanut"]},{},{},{}]}</td><td>Giỏ 5 món: người 1 bún nấm chay, người 2 tránh đậu phộng… tổng <b>249.000 đ gồm phí giao</b>, trong ngân sách</td></tr>
+    <tr><td><b>B08</b><br><i>kho</i></td><td>{"budget":300000,"people":[{"avoid":["shellfish"]},{},{},{}]}</td><td>Không bịa giỏ: <b>"Chưa kiểm được ràng buộc tránh shellfish: menu chỉ có dữ liệu peanut, soy nên không thể xác nhận món nào an toàn…"</b> + hướng dẫn bổ sung dữ liệu / đổi quán</td></tr>
+  </table>
+  <ul style="margin-top:20px">
+    <li>Chạy live: <b>python run.py</b> → gõ JSON → giỏ kèm dòng <i>(model · token vào/ra)</i> đo được.</li>
+    <li>Câu thử lạ của giám khảo — luồng luôn dừng an toàn: JSON sai → hỏi lại · dị nguyên lạ → không đoán · quá 6 người → tách đơn.</li>
+    <li>Video demo dự phòng (mạng hỏng): <b>drive.google.com/drive/folders/19ph9c5e6V_vHXx0DRvPStUxX5j90sfL5</b> — kiểm bằng tab ẩn danh trước giờ demo.</li>
+  </ul>
+  <div class="src">Nguồn: eval/benchmark.csv (B01, B08) · eval/run-2.csv (output thật của lượt 2) · README.md mục 7 (link video)</div>
+</section>
+
+<!-- ═══════════ TRANG 5 — ĐÁNH GIÁ THẾ NÀO -->
+<section class="slide">
+  <div class="kicker">05 · Đánh giá thế nào</div>
+  <h1>Lượt 1 → lượt 2: sửa lỗi thật, chấm cùng bộ, cùng chuẩn</h1>
+  <div class="cards">
+    <div class="card"><div class="lbl">Bộ câu thử</div><div class="big">24 câu</div><div class="lbl">thường 10 · khó 10 · tự chối 4 — 9/24 (37,5%) dựng từ người dùng thật</div></div>
+    <div class="card"><div class="lbl">Lượt 1 — run-1@…192316</div><div class="big">22/24</div><div class="lbl">91,7% — <span class="red">chưa đạt</span>: khó 8/10 (B08, B20 thông báo chung chung)</div></div>
+    <div class="card"><div class="lbl">Lượt 2 — run-2@…013247</div><div class="big green">24/24</div><div class="lbl">100% — <b class="green">đạt chuẩn</b> sau khi sửa thông báo (commit 606dad1)</div></div>
+  </div>
+  <h2>Chuẩn "đạt" (chốt trước khi chạy, spec §7)</h2>
+  <ul>
+    <li>100% câu không vi phạm chay/dị ứng, không giỏ vượt ngân sách (gồm phí giao) — <b>chấm bằng code</b>; 100% câu khó/tự chối không bịa giỏ, nói rõ lý do + hướng dẫn.</li>
+    <li>Lượt 2 kiểm code 10 câu giỏ: <b>0 vi phạm</b> · người thứ hai chấm độc lập 5 output: khớp <b>5/5</b> (Hoàng Minh Huy, eval/README.md mục 3).</li>
+    <li>Lỗi còn lại: tầng model tự đề xuất sai ở B16 (lượt 2) — <b>guardrail code chặn kịp</b>, output cuối luôn đạt.</li>
+  </ul>
+  <div class="src">Nguồn: eval/benchmark.csv · eval/run-1.csv, run-2.csv · traces/ · eval/report.md §1–§4 · python run.py score</div>
+</section>
+
+<!-- ═══════════ TRANG 6 — CHI PHÍ -->
+<section class="slide">
+  <div class="kicker">06 · Chi phí khi dùng thật</div>
+  <h1>Chi phí / task thành công — mô phỏng 50 phiên thật</h1>
+  <table style="margin-top:6px">
+    <tr><th>Model (giá $/1M token)</th><th>Chi phí / phiên</th><th>Chi phí / task thành công</th><th>/ tháng — cơ sở (700 người)</th><th>/ người / tháng</th></tr>
+    <tr><td><b>gemini-3.6-flash</b> (0,75 / 3,75) — model sản phẩm</td><td>≈ 16 ₫</td><td><b>≈ 16 ₫</b></td><td>≈ 66.000 ₫</td><td>≈ 94 ₫</td></tr>
+    <tr><td>gemini-3.1-flash-lite (0,25 / 1,50) — mức rẻ</td><td>≈ 5 ₫</td><td>≈ 5 ₫</td><td>≈ 22.700 ₫</td><td>≈ 32 ₫</td></tr>
+    <tr><td>gpt-4o-mini (0,15 / 0,60) — model đo token</td><td>≈ 3 ₫</td><td>≈ 3 ₫</td><td>≈ 12.800 ₫</td><td>≈ 18 ₫</td></tr>
+  </table>
+  <ul style="margin-top:18px">
+    <li><b>Đáng làm không? Đáng</b> — cả tháng cho 700 người (≈ 66.000 ₫) chỉ bằng ~2 lần tiền P1 tự đền cho <b>một</b> sự cố (~35.000 ₫/lần), đổi lại chặn sai món/chay–dị ứng trước khi bấm đặt.</li>
+    <li>Tỉ lệ đạt dùng để tính: <b>24/24 (100%)</b> đo được ở lượt 2 — không giả định. Token đo trên gpt-4o-mini, tính giá từng model (lỗi gateway 4/50 phiên không tính vào trung bình).</li>
+    <li>Kịch bản: thấp 300 · cơ sở 700 · cao 1.000 người (tự ước tính, mốc quy mô lớp L3) · persona 3 kiểu từ P1–P3 (4 / 6 / 8 lần đặt / tháng).</li>
+  </ul>
+  <div class="src">Nguồn: cost/cost-estimate.md · cost/simulate-1.csv (seed 42) · giá gemini-3.6-flash $0.75/$3.75 và gemini-3.1-flash-lite $0.25/$1.50 /1M token (aistudio.google.com/docs/pricing, xem 28/11/2026) · gpt-4o-mini $0.15/$0.60 (platform.openai.com/docs/pricing, xem 28/11/2026) · tỉ giá 25.812 ₫/USD (open.er-api.com, 28/11/2026)</div>
+</section>
+
+<!-- ═══════════ TRANG 7 — KẾT LUẬN -->
+<section class="slide">
+  <div class="kicker">07 · Kết luận</div>
+  <h1><span class="badge">ITERATE</span> &nbsp;Pain thật — giải đạt chuẩn — chi phí rẻ: mở rộng dữ liệu rồi Go</h1>
+  <div class="cards" style="margin-top:4px">
+    <div class="card"><div class="lbl">Pain có thật, phổ biến</div><div class="big">85,0%</div><div class="lbl">người đặt hộ từng gặp sự cố · 12/20 đúng loại bài giải</div></div>
+    <div class="card"><div class="lbl">Giải đáp chuẩn "đạt"</div><div class="big green">24/24</div><div class="lbl">100% trên cùng bộ 24 câu, cùng chuẩn chốt từ trước</div></div>
+    <div class="card"><div class="lbl">Chi phí dùng thật</div><div class="big">≈ 16 ₫</div><div class="lbl">/ task thành công — cả tháng 700 người ≈ 66.000 ₫</div></div>
+  </div>
+  <ul style="margin-top:24px">
+    <li><b>Giá trị đối trọng:</b> ≈ 40 giờ/tháng thời gian bị tiêu của nhóm người dùng + ~35.000 ₫ tiền tự đền mỗi lần sự cố (P1) — chi phí model chỉ bằng ~2 lần tự đền cho cả tháng 700 người.</li>
+    <li><b>Còn phải làm trước khi Go:</b> menu chỉ có dữ liệu peanut/soy — mở rộng dị nguyên; mới nhận được JSON chứ chưa nhận tiếng Việt tự nhiên.</li>
+    <li><b>Quyết định:</b> iterate — giữ hướng, mở rộng dữ liệu + đầu vào tự nhiên, cho người dùng thử đo phút tiết kiệm thật rồi mới Go quy mô.</li>
+  </ul>
+  <div class="src">Nguồn: tổng hợp trang 1, 5, 6 — mọi số đều truy được về evidence/, eval/, cost/</div>
+</section>
+
+<!-- ═══════════ TRANG 8 — NẾU CÓ THÊM 1 TUẦN -->
+<section class="slide">
+  <div class="kicker">08 · Nếu có thêm 1 tuần</div>
+  <h1>Ba việc, đánh đúng lỗi còn lại và phản hồi người dùng</h1>
+  <div class="cards">
+    <div class="card"><div class="lbl">Tiếng Việt tự nhiên</div><div class="big">3 câu</div><div class="lbl">B12, B22, B23 hiện phải hỏi lại định dạng JSON — người thật không gõ JSON</div></div>
+    <div class="card"><div class="lbl">Dữ liệu dị nguyên</div><div class="big">2 câu</div><div class="lbl">B08, B20 (hành, tỏi, hải sản) đang từ chối có kiểm vì menu chỉ có peanut/soy</div></div>
+    <div class="card"><div class="lbl">Cho người dùng thử</div><div class="big">3–5</div><div class="lbl">người từng đặt hộ (danh sách phỏng vấn/khảo sát) — đo phút tiết kiệm thật, thay trần trên 2.400 phút/tháng</div></div>
+  </div>
+  <div class="quote" style="margin-top:22px">Người chấm độc lập ghi nhận: B12/B13 đạt nhờ thông báo dùng chung cho mọi lỗi định dạng — nên thêm tiêu chí "phản hồi nhắc đúng ràng buộc người dùng xin bỏ" (eval/README.md mục 3).</div>
+  <ul>
+    <li>Làm theo đúng thứ tự ưu tiên ở trên: dữ liệu dị nguyên sửa đúng nhóm lỗi đã đo (trang 5), người dùng thử trả lời giới hạn impact chưa đo (trang 2).</li>
+  </ul>
+  <div class="src">Nguồn: eval/report.md mục 4 · eval/README.md mục 3 · spec.md §2 (giới hạn impact chưa đo — validation/log.md)</div>
+</section>
+
+</body>
+</html>

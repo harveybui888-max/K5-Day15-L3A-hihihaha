@@ -3,50 +3,47 @@
 # Mọi số phải có nguồn (data / phỏng vấn / khảo sát / quy mô khoá có nguồn) hoặc ghi rõ "(tự ước tính)".
 # Chạy: python run.py simulate --try   (10 phiên, kiểm khung — làm trước CP3)
 #       python run.py simulate         (đủ số phiên dưới đây — bản nộp CP4)
-# Thay mọi dòng "(ví dụ)" bằng số và nguồn của nhóm; simulate nhắc nếu còn sót.
 
 sessions: 50        # số phiên mô phỏng — bản nộp ≥50
 seed: 42            # giữ cố định để chạy lại ra cùng chuỗi phiên
 
 users:              # số người dùng thật nếu đưa vào dùng — 3 kịch bản, ở quy mô thật của sản phẩm
-                    # track A: khoá học · track B–F: người dùng của sản phẩm / nhóm nhắm tới, nguồn công khai có link
   low: 300
   base: 700
   high: 1000
-  source: "(ví dụ) track A — thay bằng số của nhóm. Cơ sở: lớp L3 hơn 700 học viên (README hackathon); thấp, cao: (tự ước tính)"
+  source: "(tự ước tính) quy mô thâm nhập ban đầu: nhóm sinh viên + văn phòng nhỏ quanh 1 trường ĐH; mốc cơ sở lấy cỡ quy mô lớp L3 (~700 học viên — README hackathon), thấp/cao tự ước tính ±"
 
 personas:           # ≥3 kiểu người dùng; share cộng lại = 1
   - name: dung_it
     share: 0.5              # tỉ lệ người dùng kiểu này
     uses_per_month: 4       # số phiên / người / tháng
     turns_per_session: 1    # số lượt hỏi trong một phiên
-    source: "(ví dụ) phỏng vấn P1, P3 — thay bằng nguồn của nhóm"
+    source: "kiểu P2 — nhân viên văn phòng đặt quán quen 4 lần/tháng (evidence/summary.md, bảng P1–P3); share + turns tự ước tính (đặt thẳng quán quen, không chỉnh)"
   - name: dung_vua
     share: 0.3
-    uses_per_month: 10
-    turns_per_session: 3
-    source: "(ví dụ) khảo sát n = 24, câu 3"
+    uses_per_month: 6
+    turns_per_session: 2
+    source: "kiểu P1 — sinh viên đặt hộ nhóm học ~6 lần/tháng (evidence/summary.md, bảng P1–P3); share + turns tự ước tính (đặt + chỉnh 1 lần)"
   - name: dung_nhieu
     share: 0.2
-    uses_per_month: 20
-    turns_per_session: 5
-    source: "(ví dụ) data/preclass: đếm số lượt / người — cách đếm ở evidence/data-mining.md"
-# Mỗi lượt hỏi lấy ngẫu nhiên một đầu vào trong eval/benchmark.csv (type thuong và kho).
-# Persona hỏi kiểu riêng: thêm vào persona đó
-#     types: [thuong, kho, tu_choi]
-# hoặc
-#     inputs: ["câu hỏi kiểu 1", "câu hỏi kiểu 2"]
+    uses_per_month: 8
+    turns_per_session: 3
+    source: "kiểu P3 — sinh viên KTX đặt đồ ăn khuya ~8 lần/tháng (evidence/summary.md, bảng P1–P3); share + turns tự ước tính (đặt + đổi quán + chỉnh ghi chú)"
 
 prices:             # USD / 1 triệu token — chép từ further-reading/model-prices.md của repo đề. ≥2 mức model
+  - model: gpt-4o-mini
+    input: 0.15
+    output: 0.60
+    source: "https://platform.openai.com/docs/pricing · xem 28/11/2026 — model dùng để đo token (chạy simulate + demo)"
+  - model: gemini-3.6-flash
+    input: 0.75
+    output: 3.75
+    source: "https://aistudio.google.com/docs/pricing · xem 28/11/2026 (giá chuẩn áp dụng tới 31/12/2026) — model nhóm đo token ở lượt 1–2"
   - model: gemini-3.1-flash-lite
     input: 0.25
     output: 1.50
-    source: "(ví dụ) https://ai.google.dev/gemini-api/docs/pricing · xem 25/11/2026"
-  - model: gemini-4-hydrogen
-    input: 1.50
-    output: 7.50
-    source: "(ví dụ) https://ai.google.dev/gemini-api/docs/pricing · xem 25/11/2026"
+    source: "https://aistudio.google.com/docs/pricing · xem 28/11/2026 — mức model rẻ hơn nếu cần cắt chi phí"
 
 usd_to_vnd:         # tuỳ chọn: điền thì bản tóm tắt in thêm tiền Việt
-  rate:
-  source:
+  rate: 25812.62
+  source: "https://open.er-api.com/v6/latest/USD · xem 28/11/2026"
