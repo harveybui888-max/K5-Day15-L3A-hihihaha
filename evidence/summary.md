@@ -7,9 +7,9 @@
 
 | Nguồn | Đạt ngưỡng? | File |
 |---|---|---|
-| Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☐ | `evidence/data-mining.md` |
-| Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☐ | `evidence/interviews/P1.md`… |
-| Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | ☐ | `evidence/survey/` |
+| Đào data (x/N, %, cách đếm chạy lại được, ≥5 ví dụ) | ☐ *(đã có 8 ví dụ nguồn công khai + 2 số có nguồn ở `data-mining.md`; còn gắn nhãn 30 review Google Play)* | `evidence/data-mining.md` |
+| Phỏng vấn (≥3 người ngoài nhóm, đúng người dùng) | ☐ *(đã có kịch bản 7 câu ở `interviews/cau-hoi-phong-van.md`; đang hẹn người)* | `evidence/interviews/P1.md`… |
+| Khảo sát (≥20 người ngoài nhóm, đúng người dùng) | ☐ *(đã có 10 câu ở `survey/questions.md`; đang gửi form)* | `evidence/survey/` |
 
 ## 2. Số chính
 
@@ -43,6 +43,10 @@ Giả thuyết ở `evidence/hypothesis.md`: **đúng / sai / phải đổi** �
 
 ## Lịch hẹn (dùng cho CP2 — chỉ ghi vai và giờ, không tên)
 
+> Điền giờ hẹn THẬT khi đã nhắn; không hẹn được thì để trống, không tự điền. Phỏng vấn xong 1 người thì chép `interviews/TEMPLATE.md` thành `P1.md` ngay trong tối nay.
+
 | Vai | Giờ hẹn | Đã xong? |
 |---|---|---|
-| | | |
+| Bạn hay đặt hộ nhóm ≥4 người (P1) | __ | ☐ |
+| Bạn từng đặt hộ và nhóm có người ăn chay (P2) | __ | ☐ |
+| Bạn từng đặt hộ và nhóm có người dị ứng (P3) | __ | ☐ |
