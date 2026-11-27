@@ -11,7 +11,7 @@ README của nhóm có mục "Dùng AI vào việc gì" (2–3 dòng, bắt bu�
 | Đào data (viết script đếm, gợi ý nhãn) | chưa dùng | — | — | Hoàng Minh Huy |
 | Rà câu hỏi phỏng vấn / khảo sát | chưa dùng | — | nhóm tự rà theo Mom Test | Hoàng Minh Huy |
 | Viết câu thử (benchmark) | ZCode | Soạn 15 câu thử theo lưới input; câu sinh từ menu đánh `sinh_seed`, câu tình huống đánh `tu_viet` | Hoàng Bảo Nguyên chạy `run.py eval --fake` và `run.py eval` đối chiếu output từng câu; câu từ AI không đánh `nguoi_dung` / `data_that` | Hoàng Bảo Nguyên |
-| Sinh data `synthetic` (nếu có) | chưa dùng (dựng tay) | menu-demo.json dựng tay | 2 thành viên kiểm lại trường và giá từng món | Lê Quang Vinh |
+| Sinh data `synthetic` (nếu có) | chưa dùng (dựng tay) | menu-demo.json dựng tay | 2 thành viên kiểm lại trường và giá từng món | Bùi Quang Huy |
 | Chấm cột `pass` bằng LLM (nếu có) | không dùng | chấm bằng code + người | — | — |
 | Slide, văn bản | ZCode soạn khung mục hồ sơ | điền spec §3–§7, DATA_CARD, eval/README | cả nhóm đọc lại, đội trưởng duyệt | Hoàng Bảo Nguyên |
 
