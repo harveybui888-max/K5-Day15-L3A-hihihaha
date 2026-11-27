@@ -109,6 +109,9 @@ def parse_minutes(value: str):
 
 
 def main() -> int:
+    # Windows console mặc định cp1252 → in tiếng Việt bị UnicodeEncodeError.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Đếm và kiểm chứng kết quả khảo sát Track D2.")
     parser.add_argument("--csv", type=Path, default=DEFAULT_CSV, help="File CSV kết quả khảo sát.")
     args = parser.parse_args()
@@ -119,6 +122,9 @@ def main() -> int:
 
     with args.csv.open("r", encoding="utf-8-sig") as f:
         rows = [normalize(r) for r in csv.DictReader(f)]
+    # Số phiếu = thứ tự dòng trong CSV (1..n_total), khớp "phiếu khảo sát N" trong evidence/summary.md.
+    for phieu, r in enumerate(rows, start=1):
+        r["phieu"] = phieu
 
     n_total = len(rows)
     valid = [r for r in rows if r.get("q2") == "Có"]
@@ -232,7 +238,8 @@ def main() -> int:
     hyp_ever_ids = []
     hyp_strict_ids = []
     note_violation_ever = 0
-    for idx, r in enumerate(valid, start=1):
+    for r in valid:
+        idx = r["phieu"]
         kinds = incident_flags[id(r)]
         note_hit = any("khác" in k for k in kinds)
         hyp_hit = bool(kinds & HYP_TYPES)
@@ -247,8 +254,8 @@ def main() -> int:
             note_violation_ever += 1
     print("--- KIỂM GIẢ THUYẾT (evidence/hypothesis.md) ---")
     print(f"Điều kiện 1 — ≥10/20 từng đặt hộ nhóm ≥4 người: {n}/{n_total} ({format_pct(n, n_total)}) → {'ĐẠT' if n >= 10 else 'KHÔNG ĐẠT'}")
-    print(f"Điều kiện 2a — từng gặp sai món / chay-dị ứng / vượt ngân sách phí ship (không giới hạn thời gian): {hyp_ever}/{n} ({format_pct(hyp_ever, n)}) → phiếu {hyp_ever_ids} → {'ĐẠT ≥50%' if hyp_ever * 2 >= n else 'KHÔNG ĐẠT'}")
-    print(f"Điều kiện 2b — như 2a nhưng lần gần nhất trong 2 tháng qua: {hyp_strict}/{n} ({format_pct(hyp_strict, n)}) → phiếu {hyp_strict_ids} → {'ĐẠT ≥50%' if hyp_strict * 2 >= n else 'KHÔNG ĐẠT'}")
+    print(f"Điều kiện 2a — từng gặp sai món / chay-dị ứng / vượt ngân sách phí ship (không giới hạn thời gian): {hyp_ever}/{n} ({format_pct(hyp_ever, n)}) → phiếu số {hyp_ever_ids} → {'ĐẠT ≥50%' if hyp_ever * 2 >= n else 'KHÔNG ĐẠT'}")
+    print(f"Điều kiện 2b — như 2a nhưng lần gần nhất trong 2 tháng qua: {hyp_strict}/{n} ({format_pct(hyp_strict, n)}) → phiếu số {hyp_strict_ids} → {'ĐẠT ≥50%' if hyp_strict * 2 >= n else 'KHÔNG ĐẠT'}")
     print(f"Ghi chú — thêm các phiếu chỉ vi phạm ghi chú riêng (vd sót 'không hành'): +{note_violation_ever} phiếu")
 
     return 0

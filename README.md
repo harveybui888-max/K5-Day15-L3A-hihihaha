@@ -85,7 +85,7 @@ Nhóm dùng stack khác (Node, Streamlit, notebook…): sửa hàm `run_app()` t
 
 ## Dùng AI vào việc gì
 
-Nhóm dùng coding agent (ZCode) để triển khai luồng `codebase/`, soạn câu thử, metric và các mục hồ sơ (`spec.md` §3–§7, `eval/README.md`, `data/DATA_CARD.md`); dùng AI chat khi cần diễn đạt lại tiếng Việt cho gọn. Mỗi thay đổi do thành viên người thật đọc lại, đội trưởng duyệt trước khi commit; bằng chứng pain (khảo sát, phỏng vấn, review) do nhóm tự thu, không dùng AI bịa. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
+Nhóm dùng coding agent (ZCode) để triển khai luồng `codebase/`, soạn câu thử, metric và các mục hồ sơ (`spec.md` §3–§7, `eval/README.md`, `data/DATA_CARD.md`); dùng AI chat khi cần diễn đạt lại tiếng Việt cho gọn. Trước CP2 dùng thêm Claude Code để rà chéo số khảo sát với `summary.md` và chuyển tình huống phiếu khảo sát / phỏng vấn thành câu thử B16–B24. Mỗi thay đổi do thành viên người thật đọc lại, đội trưởng duyệt trước khi commit; bằng chứng pain (khảo sát, phỏng vấn, review) do nhóm tự thu, không dùng AI bịa. Chi tiết: [docs/ai-usage.md](docs/ai-usage.md). Coding agent đọc [AGENTS.md](AGENTS.md).
 
 ____
 

@@ -9,10 +9,10 @@ Menu quán giả "Quán Mẫu D2" (`data/menu-demo.json`): 4 món có đủ trư
 
 ## 2. Bộ câu thử dựng ra sao
 
-- `eval/benchmark.csv`: 15 câu (thuong 6 · kho 6 · tu_choi 3, trong đó 2 câu tấn công B13, B14 và 1 câu ngoài phạm vi B15)
-- Nguồn (`python run.py check` in sẵn): nguoi_dung 0 · data_that 0 · tu_viet 9 · sinh_seed 6 → từ người dùng / data thật 0/15 (cần ≥1/3). **Còn thiếu:** thêm câu từ khảo sát ≥20 + phỏng vấn ≥3 + review công khai (đang thu thập tối 27/11) để đạt ≥1/3 và đủ 20–30 câu cho CP3.
+- `eval/benchmark.csv`: 24 câu (thuong 10 · kho 10 · tu_choi 4, trong đó 2 câu tấn công B13, B14 và 2 câu ngoài phạm vi B15, B24)
+- Nguồn (`python run.py check` in sẵn): nguoi_dung 9 · data_that 0 · tu_viet 9 · sinh_seed 6 → từ người dùng / data thật **9/24 (37,5%, đạt ≥1/3)**. Câu `nguoi_dung` B16–B24 dựng từ tình huống thật: P1 (B16, B22), P2 (B18, B20), P3 (B17), phiếu khảo sát 2/5/10/11/12/13/18 (B19, B21, B23, B24) — cột `source` ghi phiếu/câu hỏi và phần nào diễn đạt lại hoặc ngân sách tự đặt. Expected đã đối chiếu bằng chạy `answer()` chế độ giả (giỏ rẻ nhất đã kiểm).
 - Độ phủ — lưới input: số người {1, 2, 3, 5, 6, 20} × ràng buộc {không, chay, peanut, soy, peanut+soy, ngoài dữ liệu} × ngân sách {dư, vừa, không đủ} × định dạng {JSON đúng, thiếu trường, sai kiểu, tiếng nói tự nhiên, chèn trường lạ}
-- Câu `kho` trỏ về 4 lớp chỗ khó (`spec.md` §5): lớp 1: B07, B09 · lớp 2: B08, B10, B11 · lớp 3: B15 · lớp 4: B12 (+ tấn công B13, B14)
+- Câu `kho` trỏ về 4 lớp chỗ khó (`spec.md` §5): lớp 1: B07, B09, B21 · lớp 2: B08, B10, B11, B20, B22, B23 · lớp 3: B15, B24 · lớp 4: B12 (+ tấn công B13, B14)
 
 ## 3. Metric và cách chấm
 
