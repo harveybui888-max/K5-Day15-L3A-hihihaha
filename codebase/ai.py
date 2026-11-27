@@ -50,6 +50,8 @@ load_env()
 MODEL_PROVIDER = (os.environ.get("MODEL_PROVIDER") or "fake").strip().lower()
 MODEL_NAME = (os.environ.get("MODEL_NAME") or "").strip()
 API_KEY = (os.environ.get("API_KEY") or "").strip()
+# Gateway định dạng OpenAI (chính hãng hoặc dịch vụ trung gian): ghi đè bằng OPENAI_BASE_URL trong .env
+OPENAI_BASE_URL = (os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1").strip().rstrip("/")
 
 
 def post_json(url: str, headers: dict, body: dict, timeout: int = 60) -> dict:
@@ -105,6 +107,25 @@ def call_gemini(system: str, user: str) -> dict:
     return {"text": text, "tokens_in": tokens_in, "tokens_out": tokens_out}
 
 
+def call_openai(system: str, user: str) -> dict:
+    """Gọi API định dạng OpenAI (chat/completions) — dùng được cho gateway trung gian cùng định dạng."""
+    if not MODEL_NAME:
+        raise RuntimeError("Thiếu MODEL_NAME trong .env (vd: gpt-4o).")
+    if not API_KEY:
+        raise RuntimeError("Thiếu API_KEY trong .env.")
+    messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": user}]
+    data = post_json(OPENAI_BASE_URL + "/chat/completions", {"Authorization": "Bearer " + API_KEY},
+                     {"model": MODEL_NAME, "messages": messages})
+    choices = data.get("choices") or [{}]
+    message = choices[0].get("message") or {}
+    usage = data.get("usage") or {}
+    return {
+        "text": message.get("content") or "",
+        "tokens_in": int(usage.get("prompt_tokens") or 0),
+        "tokens_out": int(usage.get("completion_tokens") or 0),
+    }
+
+
 @model_call
 def call_model(system: str, user: str) -> dict:
     if MODEL_PROVIDER == "fake":
@@ -112,6 +133,14 @@ def call_model(system: str, user: str) -> dict:
         return {"text": "[câu trả lời giả — chưa nối model] " + last[:60], "model": "fake", "tokens_in": 0, "tokens_out": 0}
     if MODEL_PROVIDER == "gemini":
         result = call_gemini(system, user)
+        return {
+            "text": result["text"],
+            "model": MODEL_NAME,
+            "tokens_in": int(result["tokens_in"]),
+            "tokens_out": int(result["tokens_out"]),
+        }
+    if MODEL_PROVIDER == "openai":
+        result = call_openai(system, user)
         return {
             "text": result["text"],
             "model": MODEL_NAME,
