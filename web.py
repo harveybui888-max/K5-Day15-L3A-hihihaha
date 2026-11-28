@@ -24,6 +24,7 @@ import tracing  # noqa: E402
 from agent import answer  # noqa: E402
 
 INDEX = os.path.join(ROOT, "web", "index.html")
+PRO = os.path.join(ROOT, "web", "pro.html")
 
 
 def run_answer(text: str) -> dict:
@@ -55,6 +56,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ("/", "/index.html"):
             with open(INDEX, "rb") as f:
+                self._send(200, f.read(), "text/html; charset=utf-8")
+        elif self.path in ("/pro", "/pro.html"):
+            with open(PRO, "rb") as f:
                 self._send(200, f.read(), "text/html; charset=utf-8")
         else:
             self._send(404, '{"ok":false,"error":"không có đường dẫn này"}', "application/json; charset=utf-8")

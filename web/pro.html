@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GomOrder — AI lập giỏ nhóm đúng ràng buộc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #7C3AED; --secondary: #6366F1; --accent: #EC4899;
+  --bg: #FAF5FF; --fg: #0F172A; --muted: #F7F3FD; --border: #EFE7FC;
+  --ok: #0A8F4E; --warn: #B45309; --danger: #DC2626;
+  --r-lg: 24px; --r-md: 16px; --r-sm: 12px;
+  --sh-1: 0 1px 2px rgba(15,23,42,.05), 0 8px 24px rgba(124,58,237,.08);
+  --sh-2: 0 4px 12px rgba(15,23,42,.06), 0 24px 48px rgba(124,58,237,.16);
+  --grad: linear-gradient(135deg, #7C3AED 0%, #6366F1 55%, #EC4899 110%);
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Karla',system-ui,sans-serif; background:var(--bg); color:var(--fg);
+       line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+::selection { background:rgba(124,58,237,.2); }
+img,svg { display:block; }
+a { color:var(--primary); text-decoration:none; }
+
+/* ───────────── HERO ───────────── */
+.hero { position:relative; min-height:92vh; display:flex; flex-direction:column;
+        align-items:center; justify-content:center; text-align:center; padding:96px 24px 72px; }
+.hero::before { content:""; position:absolute; inset:-20% -10% auto; height:130%;
+  background:
+    radial-gradient(46% 42% at 18% 22%, rgba(124,58,237,.22) 0%, transparent 70%),
+    radial-gradient(40% 38% at 84% 18%, rgba(236,72,153,.18) 0%, transparent 70%),
+    radial-gradient(50% 46% at 50% 88%, rgba(99,102,241,.16) 0%, transparent 72%);
+  filter:blur(4px); z-index:-2; }
+.hero::after { content:""; position:absolute; inset:0; z-index:-1;
+  background-image:radial-gradient(rgba(124,58,237,.14) 1px, transparent 1.4px);
+  background-size:26px 26px; mask-image:radial-gradient(60% 55% at 50% 42%, #000 30%, transparent 75%); }
+.pill { display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:700;
+  color:var(--primary); background:#fff; border:1px solid var(--border);
+  padding:8px 16px 8px 12px; border-radius:999px; box-shadow:var(--sh-1);
+  animation:float-in .8s var(--ease) both .1s; }
+.pill .dot { width:8px; height:8px; border-radius:50%; background:var(--accent);
+  animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+@keyframes ping { 0%{box-shadow:0 0 0 0 rgba(236,72,153,.5)} 70%{box-shadow:0 0 0 10px rgba(236,72,153,0)} 100%{box-shadow:0 0 0 0 rgba(236,72,153,0)} }
+h1.display { font-family:'Playfair Display',serif; font-weight:800; font-size:clamp(42px, 7vw, 84px);
+  line-height:1.06; letter-spacing:-.02em; margin:28px 0 0; max-width:1000px;
+  animation:float-in .9s var(--ease) both .22s; }
+h1 .grad-text { background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+  font-style:italic; }
+.hero p.sub { font-size:clamp(17px,2.2vw,21px); color:#475569; max-width:640px; margin:22px auto 0;
+  animation:float-in 1s var(--ease) both .38s; }
+.hero .cta-row { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:36px;
+  animation:float-in 1s var(--ease) both .52s; }
+.btn-xl { display:inline-flex; align-items:center; gap:10px; cursor:pointer; border:none;
+  font-family:inherit; font-weight:800; font-size:17px; color:#fff; background:var(--grad);
+  background-size:200% 100%; padding:17px 30px; border-radius:999px; box-shadow:var(--sh-2);
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease), background-position .5s; }
+.btn-xl:hover { transform:translateY(-3px) scale(1.02); background-position:100% 0;
+  box-shadow:0 12px 32px rgba(124,58,237,.35); }
+.btn-ghost-xl { display:inline-flex; align-items:center; gap:10px; font-family:inherit; font-weight:700;
+  font-size:16px; color:var(--primary); background:#fff; border:1.5px solid var(--border);
+  padding:16px 26px; border-radius:999px; cursor:pointer; box-shadow:var(--sh-1);
+  transition:transform .25s var(--ease), border-color .25s; }
+.btn-ghost-xl:hover { transform:translateY(-2px); border-color:var(--primary); }
+.hero-stats { display:flex; gap:clamp(20px,4vw,52px); flex-wrap:wrap; justify-content:center;
+  margin-top:56px; animation:float-in 1s var(--ease) both .66s; }
+.hstat { text-align:center; }
+.hstat b { font-family:'Playfair Display',serif; font-size:clamp(26px,3vw,38px);
+  color:var(--primary); letter-spacing:-.01em; }
+.hstat span { display:block; font-size:13.5px; color:#64748b; font-weight:600; margin-top:2px; }
+
+/* dishes bay trong hero */
+.fly { position:absolute; z-index:-1; opacity:.9; filter:drop-shadow(0 12px 24px rgba(124,58,237,.25));
+  animation:drift 7s ease-in-out infinite; }
+.fly svg { width:100%; height:100%; }
+@keyframes drift { 0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-16px) rotate(5deg)} }
+
+@keyframes float-in { from{opacity:0; transform:translateY(26px)} to{opacity:1; transform:none} }
+
+/* ───────────── SECTIONS chung ───────────── */
+section { max-width:1160px; margin:0 auto; padding:88px 24px; }
+.kicker { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:800;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.kicker::before { content:""; width:28px; height:2px; background:var(--accent); border-radius:2px; }
+h2.sec { font-family:'Playfair Display',serif; font-weight:800; font-size:clamp(30px,4.4vw,46px);
+  letter-spacing:-.015em; line-height:1.15; margin-bottom:12px; }
+h2.sec em { font-style:italic; color:var(--primary); }
+p.lead { color:#475569; font-size:17.5px; max-width:620px; margin-bottom:8px; }
+.reveal { opacity:0; transform:translateY(34px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in { opacity:1; transform:none; }
+.reveal:nth-child(2) { transition-delay:.08s } .reveal:nth-child(3) { transition-delay:.16s }
+
+/* ───────────── BENTO APP ───────────── */
+.bento { display:grid; grid-template-columns:repeat(12,1fr); gap:18px; margin-top:44px; }
+.bcard { background:#fff; border:1px solid var(--border); border-radius:var(--r-lg);
+  box-shadow:var(--sh-1); padding:26px; position:relative; overflow:hidden;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease); }
+.bcard:hover { transform:translateY(-4px); box-shadow:var(--sh-2); }
+.bcard::before { content:""; position:absolute; inset:0 0 auto 0; height:4px; background:var(--grad); opacity:.85; }
+.b7 { grid-column:span 7; }
+.b5 { grid-column:span 5; }
+.b6 { grid-column:span 6; }
+.b4 { grid-column:span 4; }
+.b8 { grid-column:span 8; }
+@media (max-width:920px){ .b7,.b5,.b6,.b4,.b8{grid-column:span 12} }
+
+.bhead { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:18px; }
+.bhead h3 { font-size:19px; font-weight:800; display:flex; gap:10px; align-items:center; }
+.ic { width:38px; height:38px; border-radius:12px; display:inline-flex; align-items:center;
+      justify-content:center; background:rgba(124,58,237,.12); color:var(--primary); flex:none; }
+.ic svg { width:20px; height:20px; }
+.ic.pink { background:rgba(236,72,153,.12); color:var(--accent); }
+.ic.green { background:rgba(10,143,78,.12); color:var(--ok); }
+
+/* form bên trong bento */
+.f-label { font-size:13px; font-weight:800; color:var(--primary); letter-spacing:.04em;
+  text-transform:uppercase; margin:14px 0 8px; }
+.f-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+input[type=number] { width:100%; font-family:inherit; font-size:20px; font-weight:800; color:var(--primary);
+  border:2px solid var(--border); border-radius:var(--r-sm); padding:13px 16px; background:var(--muted);
+  transition:border-color .2s, background .2s; }
+input[type=number]:focus { outline:none; border-color:var(--primary); background:#fff; }
+.stepper { display:flex; align-items:center; gap:0; border:2px solid var(--border);
+  border-radius:999px; overflow:hidden; background:var(--muted); }
+.stepper button { width:46px; height:46px; border:none; background:none; font-size:22px; font-weight:800;
+  color:var(--primary); cursor:pointer; transition:background .18s; font-family:inherit; }
+.stepper button:hover { background:rgba(124,58,237,.14); }
+.stepper b { min-width:52px; text-align:center; font-size:19px; color:var(--fg); }
+.person-list { display:flex; flex-direction:column; gap:10px; margin-top:6px; max-height:342px; overflow:auto; padding-right:4px; }
+.person-row { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:var(--r-sm);
+  background:var(--muted); border:1px solid var(--border); animation:pop-in .45s var(--ease); }
+@keyframes pop-in { from{opacity:0; transform:scale(.92) translateY(8px)} to{opacity:1; transform:none} }
+.avatar { width:40px; height:40px; border-radius:50%; flex:none; display:flex; align-items:center;
+  justify-content:center; font-weight:800; font-size:15px; color:#fff; background:var(--grad); }
+.person-row .meta { flex:1; min-width:0; }
+.person-row .meta b { font-size:15px; display:block; }
+.tagrow { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+.tag { font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; }
+.tag.veg { background:rgba(10,143,78,.13); color:var(--ok); }
+.tag.all { background:rgba(124,58,237,.13); color:var(--primary); }
+.tag.unk { background:rgba(180,83,9,.13); color:var(--warn); }
+.mini-add { width:44px; height:44px; border:none; border-radius:12px; background:rgba(124,58,237,.12);
+  color:var(--primary); cursor:pointer; font-size:20px; font-weight:800; transition:background .2s, transform .2s; }
+.mini-add:hover { background:var(--primary); color:#fff; transform:rotate(90deg); }
+.mini-add:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+.toggle { position:relative; width:46px; height:26px; border:none; border-radius:999px; cursor:pointer;
+  background:#E2E8F0; transition:background .25s; flex:none; }
+.toggle::after { content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%;
+  background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.2); transition:transform .25s var(--ease); }
+.toggle[aria-pressed="true"] { background:var(--ok); }
+.toggle[aria-pressed="true"]::after { transform:translateX(20px); }
+
+/* chips allergen trong modal */
+.modal-overlay { position:fixed; inset:0; z-index:90; background:rgba(15,23,42,.44); backdrop-filter:blur(3px);
+  display:flex; align-items:center; justify-content:center; padding:20px; opacity:0; pointer-events:none;
+  transition:opacity .3s; }
+.modal-overlay.open { opacity:1; pointer-events:auto; }
+.modal { background:#fff; border-radius:var(--r-lg); box-shadow:var(--sh-2); width:min(430px,100%);
+  padding:26px; transform:translateY(22px) scale(.96); transition:transform .35s var(--ease); }
+.modal-overlay.open .modal { transform:none; }
+.modal h4 { font-size:17px; font-weight:800; margin-bottom:4px; }
+.modal p { font-size:13.5px; color:#64748b; margin-bottom:14px; }
+.chip-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.chip { display:flex; align-items:center; gap:10px; border:2px solid var(--border); background:var(--muted);
+  border-radius:var(--r-sm); padding:12px; cursor:pointer; font-family:inherit; text-align:left;
+  transition:all .2s var(--ease); }
+.chip:hover { border-color:var(--primary); }
+.chip.on { border-color:var(--primary); background:rgba(124,58,237,.1); }
+.chip.on.warn { border-color:var(--warn); background:rgba(180,83,9,.1); }
+.chip b { font-size:14px; display:block; }
+.chip small { font-size:11.5px; color:#64748b; }
+.modal .done { margin-top:18px; width:100%; border:none; border-radius:999px; padding:13px; font-weight:800;
+  font-size:15px; color:#fff; background:var(--grad); cursor:pointer; font-family:inherit; }
+
+/* kết quả */
+.result-zone { display:flex; flex-direction:column; gap:14px; min-height:280px; }
+.res-cart { background:linear-gradient(180deg,#fff, var(--muted)); border:1px solid var(--border);
+  border-radius:var(--r-md); padding:18px; animation:pop-in .5s var(--ease); }
+.res-line { display:flex; align-items:center; gap:12px; padding:9px 4px; border-bottom:1px dashed var(--border); }
+.res-line:last-of-type { border-bottom:none; }
+.res-line .avatar { width:34px; height:34px; font-size:13px; }
+.res-line .dish { flex:1; min-width:0; font-weight:700; font-size:14.5px; }
+.res-line .dish small { display:block; font-weight:600; color:#94a3b8; font-size:12px; }
+.res-line .price { font-weight:800; color:var(--primary); font-size:14.5px; white-space:nowrap; }
+.res-total { display:flex; justify-content:space-between; align-items:baseline; margin-top:10px;
+  padding-top:12px; border-top:2px solid var(--border); font-weight:800; }
+.res-total .big-price { font-family:'Playfair Display',serif; font-size:26px; color:var(--primary); }
+.budget-bar { height:10px; border-radius:999px; background:var(--border); overflow:hidden; margin-top:10px; }
+.budget-bar i { display:block; height:100%; border-radius:999px; background:var(--grad);
+  width:0; transition:width 1s var(--ease); }
+.token-line { font-size:12.5px; color:#64748b; margin-top:12px; display:flex; align-items:center; gap:7px; }
+.token-line svg { width:15px; height:15px; color:var(--accent); flex:none; }
+.res-stop { border-radius:var(--r-md); padding:20px; display:flex; gap:14px; align-items:flex-start;
+  animation:pop-in .5s var(--ease); }
+.res-stop.warn { background:#FFFBEB; border:1px solid #FDE68A; color:#92400E; }
+.res-stop.info { background:#EEF2FF; border:1px solid #C7D2FE; color:#3730A3; }
+.res-stop b { display:block; font-size:15px; margin-bottom:4px; }
+.res-stop p { font-size:14px; line-height:1.55; }
+.res-stop svg { width:22px; height:22px; flex:none; margin-top:2px; }
+.btn-run { width:100%; border:none; border-radius:999px; padding:17px; font-family:inherit; font-weight:800;
+  font-size:17px; color:#fff; background:var(--grad); background-size:200% 100%; cursor:pointer;
+  box-shadow:var(--sh-2); display:flex; align-items:center; justify-content:center; gap:10px;
+  transition:transform .25s var(--ease), background-position .5s, box-shadow .25s; }
+.btn-run:hover:not(:disabled) { transform:translateY(-2px); background-position:100% 0; }
+.btn-run:disabled { opacity:.65; cursor:wait; }
+.spinner { width:20px; height:20px; border:3px solid rgba(255,255,255,.35); border-top-color:#fff;
+  border-radius:50%; animation:spin .7s linear infinite; }
+@keyframes spin { to{transform:rotate(360deg)} }
+.scan { overflow:hidden; position:relative; }
+.scan::after { content:""; position:absolute; inset:0; background:linear-gradient(100deg,
+  transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform:translateX(-100%);
+  animation:sweep 1.6s ease-in-out infinite; }
+@keyframes sweep { to{transform:translateX(100%)} }
+
+/* ───────────── GUARDRAIL 3 lớp ───────────── */
+.guard-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:44px; }
+@media (max-width:920px){ .guard-grid{grid-template-columns:1fr} }
+.gcard { background:#fff; border:1px solid var(--border); border-radius:var(--r-lg); padding:28px 24px;
+  position:relative; counter-increment:step; transition:transform .3s var(--ease), box-shadow .3s var(--ease); }
+.gcard:hover { transform:translateY(-6px); box-shadow:var(--sh-2); }
+.gcard::before { content:"0" counter(step); position:absolute; top:18px; right:20px;
+  font-family:'Playfair Display',serif; font-size:44px; font-weight:800; color:rgba(124,58,237,.1); }
+.gcard .ic { margin-bottom:14px; }
+.gcard h3 { font-size:18px; font-weight:800; margin-bottom:8px; }
+.gcard p { font-size:14.5px; color:#475569; }
+.gcard code { background:var(--muted); padding:2px 7px; border-radius:6px; font-size:12.5px; color:var(--primary); }
+.guard-grid .gcard { animation:pop-in .6s var(--ease) both; }
+.guard-grid .gcard:nth-child(2){animation-delay:.12s} .guard-grid .gcard:nth-child(3){animation-delay:.24s}
+
+/* ───────────── NUMBERS ───────────── */
+.numbers { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:44px; }
+@media (max-width:920px){ .numbers{grid-template-columns:repeat(2,1fr)} }
+.ncard { text-align:center; padding:30px 16px; border-radius:var(--r-lg); background:#fff;
+  border:1px solid var(--border); box-shadow:var(--sh-1); transition:transform .3s var(--ease); }
+.ncard:hover { transform:scale(1.03); }
+.ncard b { font-family:'Playfair Display',serif; font-size:clamp(34px,4vw,48px); font-weight:800;
+  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; display:block; }
+.ncard span { font-size:14px; color:#475569; font-weight:600; }
+
+/* ───────────── CTA cuối ───────────── */
+.final { text-align:center; padding:100px 24px 40px; position:relative; }
+.final .box { max-width:760px; margin:0 auto; background:#fff; border:1px solid var(--border);
+  border-radius:32px; padding:clamp(32px,5vw,64px); box-shadow:var(--sh-2); position:relative; overflow:hidden; }
+.final .box::before { content:""; position:absolute; inset:0 0 auto 0; height:6px; background:var(--grad); }
+footer { text-align:center; padding:40px 24px 48px; color:#94a3b8; font-size:14px; }
+footer code { background:var(--muted); padding:2px 7px; border-radius:6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration:.01s !important; transition-duration:.01s !important; }
+  .reveal { opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HERO ═══════════ -->
+<header class="hero">
+  <div class="fly" style="top:16%; left:8%; width:84px; height:84px; animation-delay:.3s">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="1.6" stroke-linecap="round"><path d="M4 20c9 0 15-6 16-16-10 2-16 8-16 16z" fill="rgba(124,58,237,.08)"/><path d="M4 20c2-6 6-10 12-12"/></svg>
+  </div>
+  <div class="fly" style="top:24%; right:9%; width:96px; height:96px; animation-delay:1.4s">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#EC4899" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="rgba(236,72,153,.08)"/><path d="M8.5 13.5c1 1.2 2.1 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><circle cx="9" cy="9.6" r=".7" fill="#EC4899"/><circle cx="15" cy="9.6" r=".7" fill="#EC4899"/></svg>
+  </div>
+  <div class="fly" style="bottom:20%; left:15%; width:72px; height:72px; animation-delay:.9s">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14l-1.5 8h-11z" fill="rgba(99,102,241,.08)"/><path d="M8 12l1.2-4h5.6L16 12"/><path d="M3 12h18"/></svg>
+  </div>
+
+  <span class="pill"><span class="dot"></span> Demo gọi AI thật · gpt-4o-mini qua gateway</span>
+  <h1 class="display">Đặt hộ cả nhóm,<br>ai cũng ăn đúng, <span class="grad-text">sẵn sàng trong 3 giây</span></h1>
+  <p class="sub">Nhập ngân sách và ràng buộc từng người — chay, dị ứng đậu phộng, hải sản… GomOrder chọn món bằng AI, kiểm lại bằng code, và không bao giờ xuất giỏ vượt ngân sách.</p>
+  <div class="cta-row">
+    <button class="btn-xl" onclick="document.getElementById('demo').scrollIntoView()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+      Thử ngay bên dưới
+    </button>
+    <a class="btn-ghost-xl" href="https://github.com/harveybui888-max/K5-Day15-L3A-hihihaha" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.4 2.9 8.2 6.8 9.5.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .3.3.6.9.6 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 22 12 10 10 0 0 0 12 2z"/></svg>
+      Xem repo &amp; hồ sơ
+    </a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><b>24/24</b><span>câu thử đạt chuẩn</span></div>
+    <div class="hstat"><b>0%</b><span>vi phạm chay / dị ứng</span></div>
+    <div class="hstat"><b>≈16₫</b><span>chi phí / lần đặt</span></div>
+    <div class="hstat"><b>85%</b><span>người đặt hộ gặp sự cố</span></div>
+  </div>
+</header>
+
+<!-- ═══════════ DEMO BENTO ═══════════ -->
+<section id="demo">
+  <div class="reveal">
+    <div class="kicker">Live demo</div>
+    <h2 class="sec">Một câu, <em>một giỏ đúng ràng buộc</em></h2>
+    <p class="lead">Đây chính là luồng của bản chạy thử — không demo giả, không số dựng. Bấm và xem AI chọn món, rồi code kiểm lại từng món, từng đồng.</p>
+  </div>
+
+  <div class="bento">
+    <!-- CỘT TRÁI: đầu vào -->
+    <div class="bcard b7 reveal">
+      <div class="bhead">
+        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span>Đặt đơn của nhóm bạn</h3>
+        <div class="f-row" style="margin:0">
+          <button class="btn-ghost-xl" style="padding:9px 16px; font-size:13.5px" onclick="loadEx(1)">Ví dụ B01</button>
+          <button class="btn-ghost-xl" style="padding:9px 16px; font-size:13.5px" onclick="loadEx(2)">Ví dụ khó B08</button>
+        </div>
+      </div>
+
+      <div class="f-label">Ngân sách chung — gồm phí giao</div>
+      <div class="f-row">
+        <input type="number" id="budget" value="300000" min="1000" step="1000" style="max-width:240px">
+        <span style="font-weight:800; color:#94a3b8">₫</span>
+      </div>
+
+      <div class="f-label" style="display:flex; justify-content:space-between; align-items:center">
+        <span>Thành viên</span>
+        <span class="f-row" style="margin:0">
+          <button class="mini-add" id="addBtn" onclick="addPerson()" title="Thêm người" aria-label="Thêm người">+</button>
+        </span>
+      </div>
+      <div class="person-list" id="plist"></div>
+    </div>
+
+    <!-- CỘT PHẢI: kết quả -->
+    <div class="bcard b5 reveal">
+      <div class="bhead">
+        <h3><span class="ic pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></span>Giỏ nháp chờ duyệt</h3>
+      </div>
+      <div class="result-zone" id="result">
+        <div class="res-stop info" style="align-items:center; text-align:center; display:flex; flex-direction:column; padding:34px 20px">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="margin-bottom:12px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+          <b>Chưa có giỏ</b>
+          <p style="font-size:13.5px">Cấu hình nhóm ở bên trái rồi bấm <strong>Lập giỏ nháp</strong>. Món sẽ hiện ra đây kèm tổng gồm phí giao.</p>
+        </div>
+      </div>
+      <button class="btn-run" id="runBtn" onclick="run()" style="margin-top:6px">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+        Lập giỏ nháp
+      </button>
+      <p style="font-size:12.5px; color:#94a3b8; margin-top:10px; text-align:center">AI chỉ chọn từ danh sách đã lọc · code kiểm lại mã món, ràng buộc và tổng tiền</p>
+    </div>
+
+    <!-- HÀNG 2: menu quán -->
+    <div class="bcard b8 reveal">
+      <div class="bhead"><h3><span class="ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11h18a9 9 0 0 1-9 9 9 9 0 0 1-9-9z"/><path d="M6 11c0-2 1.5-4 6-4s6 2 6 4"/></svg></span>Menu Quán Mẫu D2 — món nào hợp người nào</h3></div>
+      <div id="menuGrid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px"></div>
+    </div>
+    <div class="bcard b4 reveal">
+      <div class="bhead"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span>Trạng thái guardrail</h3></div>
+      <div id="guardLog" style="display:flex; flex-direction:column; gap:8px; font-size:13.5px; color:#475569">
+        <div style="display:flex; gap:8px; align-items:center"><span class="dot g ok-dot"></span>Chờ yêu cầu…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ GUARDRAIL ═══════════ -->
+<section>
+  <div class="reveal">
+    <div class="kicker">Vì sao không bao giờ sai</div>
+    <h2 class="sec">Ba lớp chắn, <em>không tin lời AI</em></h2>
+    <p class="lead">Ràng buộc chay/dị ứng không phải thứ để "hy vọng AI nhớ". Nó được kiểm bằng code — trước, trong và sau khi model chọn.</p>
+  </div>
+  <div class="guard-grid">
+    <div class="gcard reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>Lọc trước khi AI thấy</h3><p><code>eligible()</code> cắt bỏ mọi món không hợp ràng buộc từng người — model chỉ được chọn trong danh sách còn lại, sai cũng chỉ sai trong vùng an toàn.</p></div>
+    <div class="gcard reveal"><div class="ic pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div>
+      <h3>Kiểm lại đề xuất</h3><p>Mã món phải tồn tại, ràng buộc phải đúng, tổng gồm phí giao phải ≤ ngân sách. Bất cứ điều kiện nào sập — rơi về giỏ rẻ nhất đã kiểm.</p></div>
+    <div class="gcard reveal"><div class="ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M2 14h4M10 8h4M18 16h4"/></svg></div>
+      <h3>Không đoán khi thiếu dữ liệu</h3><p>Dị nguyên ngoài menu (hải sản, hành, tỏi…) — không đoán món an toàn. Nói rõ chưa có dữ liệu, gợi ý bổ sung hoặc đổi quán.</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ SỐ LIỆU ═══════════ -->
+<section>
+  <div class="reveal">
+    <div class="kicker">Số thật, chạy lại được</div>
+    <h2 class="sec">Kết quả đo được <em>không phải lời hứa</em></h2>
+    <p class="lead">Mọi con số dưới đây lấy từ hồ sơ repo — bộ câu thử 24 câu, mô phỏng chi phí 50 phiên, khảo sát 25 người.</p>
+  </div>
+  <div class="numbers">
+    <div class="ncard reveal"><b class="count" data-to="100" data-suffix="%">0%</b><span>lượt 2 đạt chuẩn (24/24 câu)</span></div>
+    <div class="ncard reveal"><b class="count" data-to="0" data-suffix="">0</b><span>vi phạm chay/dị ứng trong 10 câu giỏ</span></div>
+    <div class="ncard reveal"><b class="count" data-to="16" data-prefix="≈" data-suffix="₫">≈16₫</b><span>chi phí mỗi task thành công</span></div>
+    <div class="ncard reveal"><b class="count" data-to="85" data-suffix="%">0%</b><span>người đặt hộ từng gặp sự cố (17/20)</span></div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA ═══════════ -->
+<section class="final">
+  <div class="box reveal">
+    <h2 class="sec" style="margin-bottom:6px">Giỏ chỉ là <em>bản nháp</em></h2>
+    <p class="lead" style="margin:0 auto 26px">Người đặt duyệt, sửa, rồi tự bấm đặt trên app. Với dị ứng nặng, luôn xác nhận thành phần với quán. AI gợi ý — người quyết.</p>
+    <div class="cta-row" style="justify-content:center">
+      <button class="btn-xl" onclick="document.getElementById('demo').scrollIntoView()">Dùng thử demo</button>
+      <a class="btn-ghost-xl" href="https://github.com/harveybui888-max/K5-Day15-L3A-hihihaha/blob/main/demo-slides.pdf" target="_blank" rel="noopener">Xem slide 8 trang</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Bản chạy thử Track D · nhóm hihihaha · luồng kiểm chứng trong <code>codebase/agent.py</code> · chạy lệnh <code>python run.py</code> / <code>python web.py</code>
+</footer>
+
+<!-- modal chọn dị nguyên -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <h4 id="modalTitle">Ràng buộc cho Người 1</h4>
+    <p>Chọn dị nguyên cần tránh. Mục màu vàng là loại menu chưa có dữ liệu — luồng sẽ từ chối có kiểm thay vì đoán.</p>
+    <div class="chip-grid" id="chipGrid"></div>
+    <button class="done" onclick="closeModal()">Xong</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ── data ── */
+const CHIPS = [
+  {id:"peanut", label:"Đậu phộng", known:true}, {id:"soy", label:"Đậu nành", known:true},
+  {id:"shellfish", label:"Hải sản", known:false}, {id:"garlic", label:"Tỏi", known:false}, {id:"onion", label:"Hành", known:false}
+];
+const MENU = [
+  {id:"com-ga", name:"Cơm gà", price:48000, veg:false, allergens:["soy"], cross:[]},
+  {id:"bun-chay", name:"Bún nấm chay", price:45000, veg:true, allergens:["soy"], cross:[]},
+  {id:"com-nam", name:"Cơm nấm", price:52000, veg:true, allergens:["soy"], cross:["peanut"]},
+  {id:"bun-dau-phong", name:"Bún sốt đậu phộng", price:42000, veg:true, allergens:["peanut"], cross:[]}
+];
+const MAX = 6;
+let people = [
+  {chay:false, avoid:[]},{chay:false, avoid:[]},{chay:false, avoid:[]},
+  {chay:false, avoid:[]},{chay:false, avoid:[]}
+];
+let editing = -1;
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("vi-VN");
+
+/* ── render menu grid ── */
+function renderMenu(){
+  $("menuGrid").innerHTML = MENU.map(m => `
+    <div style="border:1px solid var(--border); border-radius:var(--r-sm); padding:14px; background:var(--muted)">
+      <b style="font-size:14.5px">${m.name}</b>
+      <div style="font-size:12.5px; color:#64748b; margin:4px 0 8px">
+        ${m.veg ? '<span class="tag veg">chay</span> ' : ''}${m.allergens.map(a=>`<span class="tag all">${a==='peanut'?'đậu phộng':'đậu nành'}</span>`).join(' ')}
+        ${m.cross.length?`<span class="tag unk">tiếp xúc ${m.cross[0]==='peanut'?'đậu phộng':''}</span>`:''}
+      </div>
+      <b style="color:var(--primary)">${fmt(m.price)} ₫</b>
+    </div>`).join("");
+}
+
+/* ── render people ── */
+function renderPeople(){
+  $("plist").innerHTML = people.map((p,i)=>{
+    const tags = [p.chay?'<span class="tag veg">chay</span>':''].concat(
+      p.avoid.map(a=>{
+        const c = CHIPS.find(x=>x.id===a);
+        return `<span class="tag ${c.known?'all':'unk'}">${c.label}${c.known?'':' · ngoài dữ liệu'}</span>`;
+      })).join("");
+    return `<div class="person-row">
+      <span class="avatar">${i+1}</span>
+      <div class="meta"><b>Người ${i+1}</b><div class="tagrow">${tags||'<span style="font-size:12.5px;color:#94a3b8">không ràng buộc</span>'}</div></div>
+      <button class="toggle" aria-pressed="${p.chay}" title="Ăn chay" onclick="toggleVeg(${i})" aria-label="Ăn chay"></button>
+      <button class="mini-add" style="transform:none" title="Dị ứng" onclick="openModal(${i})" aria-label="Chọn dị nguyên">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>`;
+  }).join("");
+  $("addBtn").disabled = people.length >= MAX;
+}
+function toggleVeg(i){ people[i].chay = !people[i].chay; renderPeople(); }
+function addPerson(){ if(people.length<MAX){ people.push({chay:false,avoid:[]}); renderPeople(); } }
+
+/* ── modal ── */
+function openModal(i){ editing = i;
+  $("modalTitle").textContent = "Ràng buộc cho Người " + (i+1);
+  $("chipGrid").innerHTML = CHIPS.map(c=>`
+    <button class="chip ${c.known?'':'warn'} ${people[i].avoid.includes(c.id)?'on':''}" data-id="${c.id}" onclick="this.classList.toggle('on')">
+      <span><b>${c.label}</b><small>${c.known?'menu có dữ liệu':'ngoài dữ liệu — sẽ từ chối'}</small></span>
+    </button>`).join("");
+  $("modal").classList.add("open");
+}
+function closeModal(){
+  if(editing>-1){
+    const sel = [...document.querySelectorAll("#chipGrid .chip.on")].map(b=>b.dataset.id);
+    people[editing].avoid = sel; renderPeople();
+  }
+  $("modal").classList.remove("open"); editing = -1;
+}
+
+/* ── ví dụ ── */
+function loadEx(n){
+  if(n===1){ people = [{chay:true,avoid:[]},{chay:false,avoid:["peanut"]},{chay:false,avoid:[]},{chay:false,avoid:[]},{chay:false,avoid:[]}]; $("budget").value = 300000; }
+  else { people = [{chay:false,avoid:["shellfish"]},{chay:false,avoid:[]},{chay:false,avoid:[]},{chay:false,avoid:[]}]; $("budget").value = 300000; }
+  renderPeople();
+  document.getElementById("demo").scrollIntoView({behavior:"smooth"});
+}
+
+/* ── guard log ── */
+function log(msg, ok=true){
+  const el = $("guardLog");
+  el.innerHTML = `<div style="display:flex; gap:8px; align-items:center; animation:pop-in .3s">
+    <span class="dot ${ok?'ok-dot':'warn-dot'}"></span>${msg}</div>` + el.innerHTML;
+}
+function setLog(msg){ $("guardLog").innerHTML = `<div style="display:flex; gap:8px; align-items:center"><span class="dot ok-dot"></span>${msg}</div>`; }
+
+/* ── gọi backend ── */
+function buildText(){
+  return JSON.stringify({ budget: parseInt($("budget").value||"0",10),
+    people: people.map(p=>{ const q={}; if(p.chay)q.vegetarian=true; if(p.avoid.length)q.avoid=p.avoid.slice(); return q; }) });
+}
+async function run(){
+  const btn = $("runBtn"); btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Đang gọi model &amp; kiểm ràng buộc…';
+  setLog("Gửi yêu cầu → lọc món theo ràng buộc…");
+  $("result").innerHTML = `<div class="res-cart scan" style="display:flex; flex-direction:column; align-items:center; gap:12px; padding:40px 20px">
+      <span class="spinner" style="border-color:rgba(124,58,237,.25); border-top-color:var(--primary)"></span>
+      <b style="color:var(--primary)">AI đang chọn món…</b>
+      <span style="font-size:13px; color:#94a3b8">code đồng thời kiểm ràng buộc từng món</span>
+    </div>`;
+  try{
+    const res = await fetch("/api/answer", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({text: buildText()})});
+    const data = await res.json();
+    if(!data.ok) throw new Error(data.error || "lỗi không rõ");
+    renderResult(data.output, data.stats);
+  }catch(err){
+    $("result").innerHTML = `<div class="res-stop warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>
+      <div><b>Không gọi được model</b><p>${String(err.message||err)}</p><p style="margin-top:6px; font-size:12.5px">Kiểm tra <code>.env</code> và server <code>python web.py</code> — xem docs/connect-model.md</p></div></div>`;
+    setLog("Lỗi kết nối — chưa có giỏ", false);
+  }
+  btn.disabled = false;
+  btn.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg> Lập giỏ nháp';
+}
+function esc(s){ const d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+function renderResult(out, stats){
+  const lines = out.split("\n");
+  const items = []; let total = null;
+  lines.forEach(l=>{
+    let m = l.match(/^Người (\d+): (.+) \(([\w-]+)\) — ([\d,]+) đ$/);
+    if(m) items.push({n:+m[1], name:m[2], id:m[3], price:+m[4].replace(/,/g,"")});
+    m = l.match(/^Phí giao: ([\d,]+) đ · Tổng: ([\d,]+) đ \/ ngân sách ([\d,]+) đ\.$/);
+    if(m) total = {fee:+m[1].replace(/,/g,""), sum:+m[2].replace(/,/g,""), budget:+m[3].replace(/,/g,"")};
+  });
+  if(items.length && total){
+    const pct = Math.min(100, Math.round(total.sum/total.budget*100));
+    $("result").innerHTML = `
+      <div class="res-cart">
+        ${items.map(p=>`<div class="res-line">
+          <span class="avatar">${p.n}</span>
+          <div class="dish">${esc(p.name)}<small>${esc(p.id)}</small></div>
+          <span class="price">${fmt(p.price)} ₫</span></div>`).join("")}
+        <div class="res-total"><span>Tổng gồm phí giao</span><span class="big-price">${fmt(total.sum)} ₫</span></div>
+        <div class="budget-bar"><i></i></div>
+        <div style="display:flex; justify-content:space-between; font-size:12.5px; color:#64748b; margin-top:6px">
+          <span>Ngân sách ${fmt(total.budget)} ₫</span><span>đã dùng <b>${pct}%</b></span>
+        </div>
+      </div>
+      <div class="token-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+        <span>model <b>${esc(stats.models.join(", ")||"—")}</b> · gọi ${stats.model_calls} lần · token ${stats.tokens_in} vào / ${stats.tokens_out} ra</span></div>
+      <div class="res-stop info" style="padding:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+        <p style="font-size:13px">Giỏ chỉ là bản nháp — bạn duyệt rồi tự đặt trên app. Dị ứng nặng: xác nhận thành phần với quán.</p></div>`;
+    requestAnimationFrame(()=>{ document.querySelector("#result .budget-bar i").style.width = pct+"%"; });
+    setLog(`Đề xuất đã qua 3 lớp kiểm · 0 vi phạm · tổng ${fmt(total.sum)}₫ ≤ ${fmt(total.budget)}₫`);
+  } else {
+    const warn = /Chưa kiểm được|Menu mẫu thiếu|Giỏ phù hợp rẻ nhất/.test(out);
+    $("result").innerHTML = `<div class="res-stop ${warn?'warn':'info'}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${warn?'<path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17h.01"/>':'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/>'}</svg>
+      <div><b>${warn?'Luồng dừng an toàn — không xuất giỏ':'Cần nhập đúng định dạng'}</b><p>${esc(out)}</p></div></div>`;
+    setLog(warn ? "Không có dữ liệu cho ràng buộc → từ chối có kiểm (0 lượt gọi model)" : "Yêu cầu sai định dạng → hỏi lại", warn);
+  }
+}
+
+/* ── reveal + count-up ── */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const ioN = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; ioN.unobserve(e.target);
+  const el = e.target, to = +el.dataset.to, pre = el.dataset.prefix||"", suf = el.dataset.suffix||"";
+  const t0 = performance.now(), dur = 1400;
+  (function tick(t){
+    const k = Math.min(1,(t-t0)/dur), v = Math.round(to*(1-Math.pow(1-k,3)));
+    el.textContent = pre + v.toLocaleString("vi-VN") + suf;
+    if(k<1) requestAnimationFrame(tick);
+  })(t0);
+}), {threshold:.6});
+document.querySelectorAll(".count").forEach(el=>ioN.observe(el));
+
+renderPeople(); renderMenu();
+</script>
+
+<style>
+.dot { width:9px; height:9px; border-radius:50%; flex:none; }
+.ok-dot { background:var(--ok); box-shadow:0 0 0 4px rgba(10,143,78,.15); }
+.warn-dot { background:var(--warn); box-shadow:0 0 0 4px rgba(180,83,9,.15); }
+</style>
+</body>
+</html>
