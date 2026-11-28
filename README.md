@@ -120,5 +120,5 @@ ____
 | 4 | Bản chạy thử làm trọn lát cắt | `codebase/` · lệnh ở mục "Lệnh" |
 | 5 | Định nghĩa "tốt" + bộ câu thử | `data/DATA_CARD.md` · `eval/` |
 | 6 | Mô phỏng chi phí khi dùng thật | `cost/` |
-| 7 | Slide + demo + video dự phòng | `demo-slides.pdf` ở thư mục gốc · link video: https://drive.google.com/drive/folders/19ph9c5e6V_vHXx0DRvPStUxX5j90sfL5?usp=sharing |
+| 7 | Slide + demo + video dự phòng | `demo-slides.pdf` ở thư mục gốc · video dự phòng demo web (49 giây, quay luồng B01 + B08 trên `python web.py`): `demo-video-backup.webm` ở thư mục gốc · video 30 giây gọi AI thật (CP3): https://drive.google.com/drive/folders/19ph9c5e6V_vHXx0DRvPStUxX5j90sfL5?usp=sharing |
 | + | *Bonus:* người dùng thử | `validation/log.md` |
