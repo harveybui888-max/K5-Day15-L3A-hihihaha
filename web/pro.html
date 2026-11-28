@@ -25,6 +25,20 @@ body { font-family:'Karla',system-ui,sans-serif; background:var(--bg); color:var
 img,svg { display:block; }
 a { color:var(--primary); text-decoration:none; }
 
+/* thanh tiến trình cuộn + chip tài khoản */
+.progress { position:fixed; top:0; left:0; height:3px; width:0; z-index:100;
+  background:var(--grad); border-radius:0 99px 99px 0; transition:width .15s linear; }
+.auth-chip { position:fixed; top:16px; right:16px; z-index:90; display:none; align-items:center;
+  gap:10px; background:#fff; border:1px solid var(--border); border-radius:999px;
+  padding:7px 8px 7px 16px; box-shadow:var(--sh-1); font-size:14px; font-weight:700;
+  animation:float-in .6s var(--ease) both .9s; }
+.auth-chip .name { color:var(--primary); }
+.auth-chip a { font-weight:800; padding:6px 14px; border-radius:999px; }
+.auth-chip a:hover { background:var(--muted); }
+.auth-chip button { border:none; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;
+  background:var(--muted); color:#64748b; padding:7px 14px; border-radius:999px; transition:all .2s; }
+.auth-chip button:hover { background:#FEF2F2; color:var(--danger); }
+
 /* ───────────── HERO ───────────── */
 .hero { position:relative; min-height:92vh; display:flex; flex-direction:column;
         align-items:center; justify-content:center; text-align:center; padding:96px 24px 72px; }
@@ -255,6 +269,9 @@ footer code { background:var(--muted); padding:2px 7px; border-radius:6px; }
 </head>
 <body>
 
+<div class="progress" id="progress"></div>
+<div class="auth-chip" id="authChip"></div>
+
 <!-- ═══════════ HERO ═══════════ -->
 <header class="hero">
   <div class="fly" style="top:16%; left:8%; width:84px; height:84px; animation-delay:.3s">
@@ -267,7 +284,6 @@ footer code { background:var(--muted); padding:2px 7px; border-radius:6px; }
     <svg viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="1.6" stroke-linecap="round"><path d="M5 12h14l-1.5 8h-11z" fill="rgba(99,102,241,.08)"/><path d="M8 12l1.2-4h5.6L16 12"/><path d="M3 12h18"/></svg>
   </div>
 
-  <span class="pill"><span class="dot"></span> Demo gọi AI thật · gpt-4o-mini qua gateway</span>
   <h1 class="display">Đặt hộ cả nhóm,<br>ai cũng ăn đúng, <span class="grad-text">sẵn sàng trong 3 giây</span></h1>
   <p class="sub">Nhập ngân sách và ràng buộc từng người — chay, dị ứng đậu phộng, hải sản… GomOrder chọn món bằng AI, kiểm lại bằng code, và không bao giờ xuất giỏ vượt ngân sách.</p>
   <div class="cta-row">
@@ -275,10 +291,6 @@ footer code { background:var(--muted); padding:2px 7px; border-radius:6px; }
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
       Thử ngay bên dưới
     </button>
-    <a class="btn-ghost-xl" href="https://github.com/harveybui888-max/K5-Day15-L3A-hihihaha" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.4 2.9 8.2 6.8 9.5.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.8-4.6 5 .3.3.6.9.6 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 22 12 10 10 0 0 0 12 2z"/></svg>
-      Xem repo &amp; hồ sơ
-    </a>
   </div>
   <div class="hero-stats">
     <div class="hstat"><b>24/24</b><span>câu thử đạt chuẩn</span></div>
@@ -338,7 +350,6 @@ footer code { background:var(--muted); padding:2px 7px; border-radius:6px; }
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
         Lập giỏ nháp
       </button>
-      <p style="font-size:12.5px; color:#94a3b8; margin-top:10px; text-align:center">AI chỉ chọn từ danh sách đã lọc · code kiểm lại mã món, ràng buộc và tổng tiền</p>
     </div>
 
     <!-- HÀNG 2: menu quán -->
@@ -400,7 +411,9 @@ footer code { background:var(--muted); padding:2px 7px; border-radius:6px; }
 </section>
 
 <footer>
-  Bản chạy thử Track D · nhóm hihihaha · luồng kiểm chứng trong <code>codebase/agent.py</code> · chạy lệnh <code>python run.py</code> / <code>python web.py</code>
+  GomOrder — bản chạy thử Track D của nhóm hihihaha ·
+  <a href="https://github.com/harveybui888-max/K5-Day15-L3A-hihihaha" target="_blank" rel="noopener">repo &amp; hồ sơ</a> ·
+  <a href="/auth" id="authLink">đăng nhập</a>
 </footer>
 
 <!-- modal chọn dị nguyên -->
@@ -584,6 +597,72 @@ const ioN = new IntersectionObserver(es=>es.forEach(e=>{
   })(t0);
 }), {threshold:.6});
 document.querySelectorAll(".count").forEach(el=>ioN.observe(el));
+
+/* ── thanh tiến trình cuộn ── */
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  const pct = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+  document.getElementById("progress").style.width = (pct * 100) + "%";
+}, { passive: true });
+
+/* ── tilt 3D cho thẻ bento ── */
+if (matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".bcard").forEach(card => {
+    card.style.transition = "transform .35s var(--ease), box-shadow .35s var(--ease)";
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      card.style.transition = "transform .08s linear, box-shadow .35s var(--ease)";
+      card.style.transform = `perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-4px)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transition = "transform .5s var(--ease), box-shadow .35s var(--ease)";
+      card.style.transform = "";
+    });
+  });
+  /* nút lớn hút theo con trỏ */
+  document.querySelectorAll(".btn-xl").forEach(btn => {
+    btn.addEventListener("mousemove", e => {
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width/2) * .18;
+      const y = (e.clientY - r.top - r.height/2) * .28;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+    btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+  });
+  /* aurora lệch theo chuột trong hero */
+  const hero = document.querySelector(".hero");
+  hero.addEventListener("mousemove", e => {
+    const x = (e.clientX / innerWidth - .5) * 30, y = (e.clientY / innerHeight - .5) * 24;
+    hero.style.setProperty("--par-x", x + "px");
+    hero.style.setProperty("--par-y", y + "px");
+    hero.querySelectorAll(".fly").forEach((f, i) => {
+      f.style.marginLeft = (x * (i + 1) * .35) + "px";
+      f.style.marginTop = (y * (i + 1) * .35) + "px";
+    });
+  });
+}
+
+/* ── chip tài khoản (auth demo) ── */
+(async () => {
+  try {
+    const r = await fetch("/api/auth/me");
+    const d = await r.json();
+    const chip = document.getElementById("authChip");
+    chip.style.display = "flex";
+    if (d.user) {
+      chip.innerHTML = '<span class="name">Xin chào, ' + d.user.name + '</span>' +
+        '<button onclick="logout()">Đăng xuất</button>';
+    } else {
+      chip.innerHTML = '<a href="/auth">Đăng nhập</a>';
+    }
+  } catch (e) { /* server chưa bật auth — im lặng */ }
+})();
+async function logout(){
+  await fetch("/api/auth/logout", { method: "POST" });
+  location.reload();
+}
 
 renderPeople(); renderMenu();
 </script>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GomOrder — Đăng nhập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #7C3AED; --secondary: #6366F1; --accent: #EC4899;
+  --bg: #FAF5FF; --fg: #0F172A; --muted: #F7F3FD; --border: #EFE7FC;
+  --ok: #0A8F4E; --warn: #B45309; --danger: #DC2626;
+  --grad: linear-gradient(135deg, #7C3AED 0%, #6366F1 55%, #EC4899 110%);
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Karla',system-ui,sans-serif; background:var(--bg); color:var(--fg);
+       line-height:1.6; -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; }
+a { text-decoration:none; color:var(--primary); }
+
+/* ── PANEL TRÁI: brand aurora ── */
+.brand { flex:1.15; position:relative; overflow:hidden; display:flex; flex-direction:column;
+         justify-content:center; padding:56px 6%; color:#fff; isolation:isolate; }
+.aurora { position:absolute; inset:-30%; z-index:-2;
+  background:
+    radial-gradient(42% 46% at 20% 25%, rgba(236,72,153,.55) 0%, transparent 65%),
+    radial-gradient(45% 50% at 80% 20%, rgba(99,102,241,.6) 0%, transparent 65%),
+    radial-gradient(50% 55% at 55% 85%, rgba(124,58,237,.7) 0%, transparent 70%);
+  filter:blur(56px); animation:aurora-drift 14s ease-in-out infinite alternate; }
+@keyframes aurora-drift { 0%{transform:translate(0,0) rotate(0deg) scale(1)} 50%{transform:translate(4%,-3%) rotate(6deg) scale(1.08)} 100%{transform:translate(-3%,4%) rotate(-4deg) scale(1.04)} }
+.brand::before { content:""; position:absolute; inset:0; z-index:-3;
+  background:linear-gradient(160deg,#2E1065 0%,#1E1B4B 55%,#312E81 100%); }
+.brand::after { content:""; position:absolute; inset:0; z-index:-1;
+  background-image:radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.4px);
+  background-size:28px 28px; mask-image:radial-gradient(70% 70% at 50% 45%, #000 20%, transparent 80%); }
+.logo-row { display:flex; align-items:center; gap:12px; font-weight:800; font-size:19px;
+  letter-spacing:.02em; position:absolute; top:40px; left:6%; }
+.logo-row svg { width:30px; height:30px; }
+.brand h2 { font-family:'Playfair Display',serif; font-size:clamp(32px,3.6vw,50px);
+  font-weight:800; line-height:1.12; letter-spacing:-.015em; max-width:560px; }
+.brand h2 em { font-style:italic; color:#FBCFE8; }
+.brand p.tour { margin-top:18px; font-size:16.5px; color:rgba(255,255,255,.78); max-width:440px; }
+.brand .chips { display:flex; gap:10px; flex-wrap:wrap; margin-top:30px; }
+.chip-light { font-size:13.5px; font-weight:700; padding:8px 16px; border-radius:999px;
+  background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.22); backdrop-filter:blur(6px);
+  animation:chip-in .7s var(--ease) both; }
+.chip-light:nth-child(2){animation-delay:.15s} .chip-light:nth-child(3){animation-delay:.3s} .chip-light:nth-child(4){animation-delay:.45s}
+@keyframes chip-in { from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none} }
+.fly { position:absolute; opacity:.85; filter:drop-shadow(0 14px 30px rgba(0,0,0,.3));
+  animation:drift 6.5s ease-in-out infinite; }
+.fly svg { width:100%; height:100%; }
+@keyframes drift { 0%,100%{transform:translateY(0) rotate(-5deg)} 50%{transform:translateY(-18px) rotate(6deg)} }
+
+/* ── PANEL PHẢI: form ── */
+.panel { flex:1; display:flex; align-items:center; justify-content:center; padding:48px 28px; position:relative; }
+.auth-card { width:min(420px,100%); }
+.auth-card .greet { font-size:13px; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:10px; display:flex; align-items:center; gap:10px; }
+.auth-card .greet::before { content:""; width:26px; height:2px; border-radius:2px; background:var(--accent); }
+.auth-card h1 { font-family:'Playfair Display',serif; font-size:clamp(28px,3vw,36px);
+  font-weight:800; letter-spacing:-.01em; line-height:1.15; margin-bottom:8px; }
+.auth-card h1 em { font-style:italic; color:var(--primary); }
+.auth-card .sub { color:#64748b; font-size:15px; margin-bottom:28px; }
+
+.tabs { display:flex; gap:0; background:var(--muted); border:1px solid var(--border);
+  border-radius:999px; padding:5px; position:relative; margin-bottom:26px; }
+.tabs .glider { position:absolute; top:5px; bottom:5px; left:5px; width:calc(50% - 5px);
+  background:#fff; border-radius:999px; box-shadow:0 2px 10px rgba(15,23,42,.1);
+  transition:transform .4s var(--ease); }
+.tabs.mode-register .glider { transform:translateX(100%); }
+.tabs button { flex:1; border:none; background:none; font-family:inherit; font-weight:800;
+  font-size:14.5px; color:#64748b; padding:11px 0; cursor:pointer; z-index:1;
+  transition:color .3s; border-radius:999px; }
+.tabs.mode-register button[data-mode="register"], .tabs:not(.mode-register) button[data-mode="login"] { color:var(--primary); }
+
+.field { position:relative; margin-bottom:18px; }
+.field input { width:100%; font-family:inherit; font-size:15.5px; color:var(--fg);
+  border:2px solid var(--border); border-radius:14px; padding:22px 48px 10px 44px;
+  background:#fff; transition:border-color .25s, box-shadow .25s; }
+.field input:focus { outline:none; border-color:var(--primary);
+  box-shadow:0 0 0 4px rgba(124,58,237,.12); }
+.field label { position:absolute; left:44px; top:16px; font-size:15px; color:#94a3b8;
+  pointer-events:none; transform-origin:left top; transition:transform .25s var(--ease), color .25s; }
+.field input:focus + label, .field input:not(:placeholder-shown) + label {
+  transform:translateY(-13px) scale(.72); color:var(--primary); }
+.field .f-ic { position:absolute; left:14px; top:14px; width:20px; height:20px; color:#94a3b8;
+  transition:color .25s; pointer-events:none; }
+.field input:focus ~ .f-ic { color:var(--primary); }
+.field .eye { position:absolute; right:10px; top:10px; width:38px; height:38px; border:none;
+  background:none; border-radius:10px; cursor:pointer; color:#94a3b8; display:flex;
+  align-items:center; justify-content:center; transition:color .2s, background .2s; }
+.field .eye:hover { color:var(--primary); background:var(--muted); }
+
+.strength { display:flex; gap:6px; margin:-8px 0 14px 4px; height:14px; align-items:center; }
+.strength i { height:5px; flex:1; border-radius:99px; background:var(--border); transition:background .35s, transform .35s var(--ease); }
+.strength i.on-1 { background:var(--danger) } .strength i.on-2 { background:#F59E0B } .strength i.on-3 { background:var(--ok) }
+.strength span { font-size:11.5px; font-weight:700; color:#64748b; width:76px; text-align:right; }
+
+.btn-submit { width:100%; border:none; border-radius:16px; padding:16px; font-family:inherit;
+  font-weight:800; font-size:16px; color:#fff; background:var(--grad); background-size:200% 100%;
+  cursor:pointer; box-shadow:0 10px 26px rgba(124,58,237,.3); display:flex; align-items:center;
+  justify-content:center; gap:10px; transition:transform .25s var(--ease), background-position .5s, box-shadow .25s; }
+.btn-submit:hover:not(:disabled) { transform:translateY(-2px); background-position:100% 0; box-shadow:0 14px 32px rgba(124,58,237,.4); }
+.btn-submit:disabled { opacity:.7; cursor:wait; }
+.spinner { width:19px; height:19px; border:3px solid rgba(255,255,255,.35); border-top-color:#fff;
+  border-radius:50%; animation:spin .7s linear infinite; }
+@keyframes spin { to{transform:rotate(360deg)} }
+
+.msg { display:none; margin-top:16px; border-radius:12px; padding:13px 16px; font-size:14px;
+  align-items:center; gap:10px; animation:msg-in .45s var(--ease); }
+.msg.show { display:flex; }
+@keyframes msg-in { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none} }
+.msg.error { background:#FEF2F2; border:1px solid #FECACA; color:var(--danger); }
+.msg.ok { background:#ECFDF5; border:1px solid #A7F3D0; color:var(--ok); }
+
+.alt { text-align:center; margin-top:22px; font-size:14px; color:#64748b; }
+.alt button { border:none; background:none; font-family:inherit; font-weight:800; color:var(--primary);
+  cursor:pointer; font-size:14px; padding:2px 4px; transition:opacity .2s; }
+.alt button:hover { opacity:.75; }
+.demo-note { position:absolute; bottom:18px; left:0; right:0; text-align:center; font-size:12px;
+  color:#94a3b8; padding:0 28px; }
+
+/* success overlay */
+.success-veil { position:fixed; inset:0; z-index:50; background:rgba(250,245,255,.88);
+  backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center;
+  flex-direction:column; gap:16px; }
+.success-veil.show { display:flex; animation:msg-in .4s var(--ease); }
+.check-ring { width:86px; height:86px; border-radius:50%; display:flex; align-items:center;
+  justify-content:center; background:var(--grad); box-shadow:0 18px 44px rgba(124,58,237,.4);
+  animation:pop-ring .55s var(--ease) both; }
+@keyframes pop-ring { 0%{transform:scale(.3); opacity:0} 60%{transform:scale(1.12)} 100%{transform:scale(1); opacity:1} }
+.check-ring svg { width:40px; height:40px; stroke:#fff; stroke-width:3; fill:none; stroke-linecap:round;
+  stroke-linejoin:round; stroke-dasharray:34; stroke-dashoffset:34; animation:draw .5s .3s var(--ease) forwards; }
+@keyframes draw { to{stroke-dashoffset:0} }
+.success-veil b { font-family:'Playfair Display',serif; font-size:24px; color:var(--fg); }
+.success-veil span { color:#64748b; font-size:14.5px; }
+
+@media (max-width:900px) {
+  body { flex-direction:column; }
+  .brand { min-height:38vh; padding:80px 8% 40px; }
+  .brand h2 { font-size:clamp(26px,6vw,34px); }
+  .brand p.tour { display:none; }
+  .logo-row { top:24px; }
+  .fly { display:none; }
+  .panel { padding:36px 22px 60px; }
+}
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01s !important; transition-duration:.01s !important; } }
+</style>
+</head>
+<body>
+
+<!-- PANEL TRÁI -->
+<div class="brand">
+  <div class="logo-row">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#FBCFE8" stroke-width="2" stroke-linecap="round"><path d="M3 11h18a9 9 0 0 1-9 9 9 9 0 0 1-9-9z"/><path d="M6 11c0-2 1.5-4 6-4s6 2 6 4"/><path d="M12 4v3"/></svg>
+    GomOrder
+  </div>
+  <div class="fly" style="top:18%; right:10%; width:88px; height:88px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.5" stroke-linecap="round"><path d="M4 20c9 0 15-6 16-16-10 2-16 8-16 16z" fill="rgba(236,72,153,.2)"/><path d="M4 20c2-6 6-10 12-12"/></svg>
+  </div>
+  <div class="fly" style="bottom:22%; left:6%; width:100px; height:100px; animation-delay:1.2s">
+    <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.5" stroke-linecap="round"><path d="M5 12h14l-1.5 8h-11z" fill="rgba(99,102,241,.25)"/><path d="M8 12l1.2-4h5.6L16 12"/><path d="M3 12h18"/></svg>
+  </div>
+  <h2>Lần đầu đặt hộ mà <em>không ai bị sót</em>.</h2>
+  <p class="tour">Tạo tài khoản để lưu nhóm của bạn — ràng buộc chay, dị ứng, ngân sách. Lần sau chỉ cần một câu.</p>
+  <div class="chips">
+    <span class="chip-light">Chay / dị ứng theo từng người</span>
+    <span class="chip-light">Tổng luôn gồm phí giao</span>
+    <span class="chip-light">Không đoán khi thiếu dữ liệu</span>
+    <span class="chip-light">0₫ — miễn phí dùng thử</span>
+  </div>
+</div>
+
+<!-- PANEL PHẢI -->
+<div class="panel">
+  <div class="auth-card">
+    <div class="greet" id="greet">Chào mừng trở lại</div>
+    <h1 id="title">Đăng nhập <em>GomOrder</em></h1>
+    <p class="sub" id="sub">Nhập thông tin để tiếp tục đặt đơn cho nhóm.</p>
+
+    <div class="tabs" id="tabs">
+      <span class="glider"></span>
+      <button data-mode="login" onclick="setMode('login')">Đăng nhập</button>
+      <button data-mode="register" onclick="setMode('register')">Đăng ký</button>
+    </div>
+
+    <form id="authForm" onsubmit="submitAuth(event)">
+      <div class="field" id="nameField" style="display:none">
+        <input type="text" id="name" placeholder=" " autocomplete="name">
+        <label for="name">Tên của bạn</label>
+        <svg class="f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg>
+      </div>
+      <div class="field">
+        <input type="email" id="email" placeholder=" " autocomplete="email" required>
+        <label for="email">Email</label>
+        <svg class="f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+      </div>
+      <div class="field">
+        <input type="password" id="password" placeholder=" " autocomplete="current-password" required oninput="strength()">
+        <label for="password">Mật khẩu</label>
+        <svg class="f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <button type="button" class="eye" onclick="togglePw()" aria-label="Hiện/ẩn mật khẩu">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="strength" id="strengthBox" style="display:none">
+        <i></i><i></i><i></i><span id="strengthLabel"></span>
+      </div>
+      <button class="btn-submit" id="submitBtn" type="submit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <span id="submitLabel">Đăng nhập</span>
+      </button>
+    </form>
+
+    <div class="msg" id="msg"><span id="msgText"></span></div>
+    <div class="alt" id="alt">Chưa có tài khoản? <button onclick="setMode('register')">Đăng ký ngay</button></div>
+  </div>
+  <p class="demo-note">Tài khoản demo — lưu trong RAM phiên server, không dữ liệu thật · GomOrder là bản chạy thử Track D</p>
+</div>
+
+<!-- overlay thành công -->
+<div class="success-veil" id="veil">
+  <div class="check-ring"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 8"/></svg></div>
+  <b id="veilTitle">Đăng nhập thành công!</b>
+  <span>Đang mở GomOrder…</span>
+</div>
+
+<script>
+"use strict";
+let mode = "login";
+const $ = id => document.getElementById(id);
+
+function setMode(m){
+  mode = m;
+  $("tabs").classList.toggle("mode-register", m === "register");
+  $("nameField").style.display = m === "register" ? "" : "none";
+  $("strengthBox").style.display = m === "register" ? "" : "none";
+  $("submitLabel").textContent = m === "register" ? "Tạo tài khoản" : "Đăng nhập";
+  $("title").innerHTML = m === "register" ? "Tạo tài khoản <em>GomOrder</em>" : "Đăng nhập <em>GomOrder</em>";
+  $("greet").textContent = m === "register" ? "Bắt đầu trong 30 giây" : "Chào mừng trở lại";
+  $("sub").textContent = m === "register" ? "Lưu nhóm và ràng buộc của bạn — miễn phí trong bản chạy thử." : "Nhập thông tin để tiếp tục đặt đơn cho nhóm.";
+  $("alt").innerHTML = m === "register"
+    ? 'Đã có tài khoản? <button onclick="setMode(\'login\')">Đăng nhập</button>'
+    : 'Chưa có tài khoản? <button onclick="setMode(\'register\')">Đăng ký ngay</button>';
+  $("password").autocomplete = m === "register" ? "new-password" : "current-password";
+  hideMsg();
+}
+function togglePw(){
+  const p = $("password");
+  p.type = p.type === "password" ? "text" : "password";
+}
+function strength(){
+  const v = $("password").value;
+  let level = 0;
+  if(v.length >= 6) level++;
+  if(v.length >= 10 || /[A-Z].*[0-9]|[0-9].*[A-Z]/.test(v)) level++;
+  if(v.length >= 10 && /[^A-Za-z0-9]/.test(v)) level++;
+  const bars = document.querySelectorAll("#strengthBox i");
+  bars.forEach((b,i) => b.className = i < level ? "on-" + level : "");
+  $("strengthLabel").textContent = v ? (["yếu", "trung bình", "mạnh"][level-1] || "mạnh") : "";
+}
+function showMsg(text, ok=false){
+  const m = $("msg");
+  m.className = "msg show " + (ok ? "ok" : "error");
+  $("msgText").textContent = text;
+}
+function hideMsg(){ $("msg").className = "msg"; }
+
+async function submitAuth(e){
+  e.preventDefault();
+  const btn = $("submitBtn");
+  btn.disabled = true;
+  const label = $("submitLabel").textContent;
+  btn.innerHTML = '<span class="spinner"></span><span>' + label + '…</span>';
+  hideMsg();
+  try{
+    const body = { email: $("email").value.trim(), password: $("password").value };
+    if(mode === "register") body.name = $("name").value.trim();
+    const res = await fetch("/api/auth/" + mode, { method:"POST",
+      headers:{"Content-Type":"application/json"}, body: JSON.stringify(body) });
+    const data = await res.json();
+    if(!res.ok || !data.ok) throw new Error(data.error || "Không xác định — thử lại");
+    // thành công → veil check animation rồi chuyển trang
+    $("veilTitle").textContent = (mode === "register" ? "Chào " + data.user.name + "!" : "Đăng nhập thành công!");
+    $("veil").classList.add("show");
+    setTimeout(() => { location.href = "/pro"; }, 1250);
+  }catch(err){
+    showMsg(err.message);
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span id="submitLabel">' + label + '</span>';
+  }
+}
+setMode("login");
+</script>
+</body>
+</html>
