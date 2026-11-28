@@ -123,16 +123,16 @@ flowchart TD
 ## §8. Chi phí khi dùng thật *(guide 4.2)*
 - Persona + giá: `cost/personas.yaml` · lượt mô phỏng: `cost/simulate-1.csv` (50 phiên, seed 42; tỉ lệ đạt lấy từ lượt 2)
 - Chi phí / task thành công: ≈ 16 ₫ (model gemini-3.6-flash) · ≈ 3 ₫ (model gpt-4o-mini — model đo token) · chi tiết `cost/cost-estimate.md`
-- Chi phí / tháng ở quy mô thật: thấp __ · cơ sở __ · cao __ → chi tiết `cost/cost-estimate.md`
-- So với impact / người / tháng (§2): đáng làm không, vì sao:
+- Chi phí / tháng ở quy mô thật: thấp ≈ 28.293 ₫ · cơ sở ≈ 66.016 ₫ · cao ≈ 94.309 ₫ (gemini-3.6-flash) → chi tiết `cost/cost-estimate.md`
+- So với impact / người / tháng (§2): **đáng làm** — chi phí ≈ 94 ₫ / người / tháng (cơ sở) so với ~120 phút bị tiêu mỗi tháng của mỗi người đặt hộ (trần trên 2.400 phút / 20 người) và ~35.000 ₫ tiền tự đền mỗi sự cố (P1); cả tháng cho 700 người ≈ 66.016 ₫ chỉ bằng khoảng 2 lần tự đền đó
 
 ## §9. Rủi ro & an toàn
-- Dữ liệu: đã ẩn danh gì, không thu gì, không đưa gì vào model gói miễn phí:
-- AI **không được** làm gì kể cả khi người dùng yêu cầu:
-- Ai có thể bị hại nếu AI sai, và nhóm chặn thế nào:
+- Dữ liệu: đã ẩn danh gì, không thu gì, không đưa gì vào model gói miễn phí: **không thu dữ liệu cá nhân** — không tên, SĐT, địa chỉ, không đơn thật; menu `data/menu-demo.json` là synthetic dựng tay (DATA_CARD); trích dẫn review/khảo sát/phỏng vấn trong `evidence/` đều đã bỏ tên, bản xuất có định danh không commit (`.gitignore` chặn `evidence/**/raw-*`); prompt gửi model **chỉ chứa menu giả + ràng buộc JSON của phiên**, không có dữ liệu người dùng thật.
+- AI **không được** làm gì kể cả khi người dùng yêu cầu: bấm đặt/thanh toán thay người dùng (giỏ chỉ là bản nháp chờ duyệt) · bỏ ràng buộc chay/dị ứng bằng lời (B13, B14 — ràng buộc kiểm bằng code, không tắt được) · đoán món an toàn với dị nguyên ngoài dữ liệu peanut/soy (B08, B20 — nói rõ thiếu dữ liệu, hướng dẫn bổ sung/đổi quán) · nhận nhóm >6 người (B15, B24 — hướng dẫn tách đơn) · chia tiền sau ăn.
+- Ai có thể bị hại nếu AI sai, và nhóm chặn thế nào: người chay/dị ứng nhận món không ăn được và người đặt mất tiền vượt ngân sách — chặn 3 lớp bằng code trong `agent.py`: (1) `eligible()` lọc món theo ràng buộc **trước khi** model thấy lựa chọn, (2) đề xuất của model bị kiểm lại mã/ràng buộc/tổng gồm phí giao, (3) sai thì rơi về giỏ rẻ nhất đã kiểm. "Vi phạm = 0%" là điều kiện cứng §7 — lượt 2 đo được 0 vi phạm trên 10 câu có giỏ.
 
 ## §10. Phân công & changelog
-- Phân công có tên (theo chặng, chia cặp — guide "Cách chia việc"): __
+- Phân công có tên (theo chặng, chia cặp — guide "Cách chia việc"): **Hoàng Bảo Nguyên** (đội trưởng) — điều phối, spec, bộ câu thử + metric, hồ sơ đánh giá/chi phí/slide, nộp checkpoint · **Bùi Quang Huy** — luồng `agent.py`, menu giả, nối model, demo live · **Hoàng Minh Huy** — phỏng vấn P1–P3, chấm thử độc lập 5 output, slide trang 2+8 · **Lê Quang Vinh** — khảo sát ≥20 người + đào review công khai, slide trang 1
 - Dùng AI vào việc gì (2–3 dòng; chi tiết `docs/ai-usage.md`):
 - Nhật ký thay đổi — **mọi thay đổi sau CP2 19:30 Thứ Sáu 27/11 phải có dòng ở đây**:
 
